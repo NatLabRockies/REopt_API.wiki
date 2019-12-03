@@ -4,4 +4,4 @@ Welcome to the reopt_api wiki!
 2. [How to install the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API)
 3. [How to use the API](https://github.com/NREL/reopt_api/wiki/Using-the-API)
 4. [Contribution guidelines](https://github.com/NREL/reopt_api/wiki/Contribution-Guidelines)
-5. REopt optimization model documentation
+5. [REopt mathematical model documentation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation)
