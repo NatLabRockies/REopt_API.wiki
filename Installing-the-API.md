@@ -1,10 +1,13 @@
+The REopt Lite API can be served locally for development via a [Docker container](github.com/NREL/reopt_docker) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine.)
+
+
 Step 1: Create Project Directory and Download Git Repo
 ------------------------------------------------------
 
 We will refer to the root directory for installing everything as
 **MY-API-FOLDER**, which can be anywhere you want.
 
-Open a command prompt (or terminal) and:
+Open a terminal and:
 
     git clone https://github.nrel.gov/REopt/reopt_api.git MY-API-FOLDER
     cd MY-API-FOLDER
