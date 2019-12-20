@@ -43,7 +43,7 @@ The `XPRESSDIR` is probably correct; but you will need to change the
 `SRC_DIR`. Note that for these changes to take effect you need to either
 `source` them or open a new terminal session.
 
-Lastly, **using the template provided in the [MY-API-FOLDER](github.com/nrel/reopt_api/keys.py.template) add a *keys.py* file to the same folder** (these keys aren't version controlled and are unique for the individual developers to access NREL web services).
+Lastly, **using the template provided in the [MY-API-FOLDER](https://github.com/NREL/reopt_api/blob/develop/keys.py.template) add a *keys.py* file to the same folder** (these keys aren't version controlled and are unique for the individual developers to access NREL web services).
 
 Step 3: Python 3.6.0 **Any 3+ version should work but it has been tested with 3.6.0 and all other python and julia dependencies are working well with this version**
 ------------------------------------------------------------------------
