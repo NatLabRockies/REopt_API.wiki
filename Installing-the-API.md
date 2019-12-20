@@ -45,8 +45,9 @@ The `XPRESSDIR` is probably correct; but you will need to change the
 
 Lastly, **using the template provided in the [MY-API-FOLDER](https://github.com/NREL/reopt_api/blob/develop/keys.py.template) add a *keys.py* file to the same folder** (these keys aren't version controlled and are unique for the individual developers to access NREL web services).
 
-Step 3: Python 3.6.0 (Any 3+ version should work but it has been tested with 3.6.0 and all other python and julia dependencies are working well with this version)
+Step 3: Python 3.6.0 
 ------------------------------------------------------------------------
+    NOTE: Any 3+ version should work but it has been tested with 3.6.0 and all other python and julia dependencies are working well with this version
 
 In a terminal, you can check which version of python you have installed
 with `python --version` If the response is: `Python 3.6.0` you can skip
