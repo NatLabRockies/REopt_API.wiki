@@ -9,7 +9,7 @@ We will refer to the root directory for installing everything as
 
 Open a terminal and:
 
-    git clone https://github.nrel.gov/REopt/reopt_api.git MY-API-FOLDER
+    git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
     cd MY-API-FOLDER
 
 You can check which branch you are on with `git status`. It should be
@@ -33,7 +33,7 @@ to the correct directories:
     #------------------------------------------------------------------------------
     #  Define the following based on your file structure
     #------------------------------------------------------------------------------
-    #  xpress path
+    #  xpress path (ONLY if you have an Xpress license, if not skip adding this path)
     XPRESSDIR="/usr/local/opt/xpress"
 
     #  path to reopt_api/reo/src for SAM SDK C libraries
@@ -43,10 +43,9 @@ The `XPRESSDIR` is probably correct; but you will need to change the
 `SRC_DIR`. Note that for these changes to take effect you need to either
 `source` them or open a new terminal session.
 
-**Do we need keys.py for OS?** Lastly, **get *keys.py* from another API
-developer** (these are access keys that we do not version control).
+Lastly, **using the template provided in the [MY-API-FOLDER](github.com/nrel/reopt_api/keys.py.template) add a *keys.py* file to the same folder** (these keys aren't version controlled and are unique for the individual developers to access NREL web services).
 
-Step 3: Python 3.6.0 **This is just the version of python 3 I am using**
+Step 3: Python 3.6.0 **Any 3+ version should work but it has been tested with 3.6.0 and all other python and julia dependencies are working well with this version**
 ------------------------------------------------------------------------
 
 In a terminal you can check which version of python you have installed
@@ -59,7 +58,7 @@ If you have not already, you need to install
 [Xcode](https://developer.apple.com/xcode/), which can be found in the
 app store or installed via terminal with `xcode-select --install`
 
-I have found the cleanest way to install python 3.6.0 is using the pkg
+We have found the cleanest way to install python 3.6.0 is using the pkg
 file from python's
 [website](https://www.python.org/ftp/python/3.6.0/python-3.6.0-macosx10.6.pkg).
 
@@ -75,7 +74,7 @@ versions.
 
 ### Linux
 
-Install python 3.6 from your distribution's package manager.
+Install python 3.6.0 from your distribution's package manager.
 
     sudo apt-get update
     sudo apt-get install python3.6
@@ -202,9 +201,11 @@ Step 6: Setting up Xpress
 -------------------------
 
 In order to run the API, you'll need to get a license key for Xpress on
-your virtual environment. To do this, please follow the instructions
+your virtual environment. 
+For NREL internal developers: To do this, please follow the instructions
 here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have
 access to this page, email Dylan Cutler.
+For external developers: Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
 
 Step 7 Installing and Configuring Julia
 ---------------------------------------
@@ -232,7 +233,7 @@ Step 7 Installing and Configuring Julia
     `mkdir config`
 
 -   Create a file named startup.jl in the newly created folder (you will
-    need a text editior like gedit to create a file)
+    need a text editor like gedit to create a file)
 
 
 ### Step 3: IJulia and JuMP Installation
@@ -244,6 +245,7 @@ Step 7 Installing and Configuring Julia
     `Pkg.add("JuMP")`\
 -   Further help on IJulia notebook:
     [here](https://github.com/JuliaLang/IJulia.jl)
+    NOTE: IJulia installation is _optional_. For working with reopt_api, you will not need to use IJulia.
 
 ### Step 4 Installing Solvers
 
