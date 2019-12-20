@@ -1,4 +1,4 @@
-The REopt Lite API can be served locally for development via a [Docker container](github.com/NREL/reopt_docker) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine.)
+The REopt Lite API can be served locally for development via a [Docker container](https://github.com/NREL/reopt_api/tree/develop/docker_setup) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine.)
 
 
 Step 1: Create Project Directory and Download Git Repo
