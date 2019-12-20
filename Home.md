@@ -1,4 +1,4 @@
-Welcome to the reopt_api wiki!
+Welcome to the REopt Lite API Wiki!
 
 1. [The structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API)
 2. [How to install the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API)
