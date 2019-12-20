@@ -33,7 +33,8 @@ to the correct directories:
     #------------------------------------------------------------------------------
     #  Define the following based on your file structure
     #------------------------------------------------------------------------------
-    #  xpress path (ONLY if you have an Xpress license, if not skip adding this path)
+    #  xpress path 
+    # (ONLY if you have an Xpress license, if not skip adding this path. Detailed instructions for setting up Xpress are given below)
     XPRESSDIR="/usr/local/opt/xpress"
 
     #  path to reopt_api/reo/src for SAM SDK C libraries
@@ -202,11 +203,12 @@ Step 6: Setting up Xpress
 -------------------------
 
 In order to run the API, you'll need to get a license key for Xpress on
-your virtual environment. 
-For NREL internal developers: To do this, please follow the instructions
+your virtual environment.
+ 
+For *NREL internal developers*: To do this, please follow the instructions
 here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have
 access to this page, email Dylan Cutler.
-For external developers: Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
+For *external developers*: Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
 
 Step 7 Installing and Configuring Julia
 ---------------------------------------
@@ -254,14 +256,6 @@ Step 7 Installing and Configuring Julia
     `Pkg.add("Cbc")`\
     `Pkg.add("GLPK")`\
     `Pkg.add("MathOptInterface")`
-
-#### Step 4.1 Additional dependencies to install (outside of Julia environment)
-
--   for linux users: `sudo apt-get update`\
-    `sudo apt-get install gfortran`
-
--   for mac users: `conda install -c anaconda gfortran_osx-64`
-
 
 Step 7: Test the API
 --------------------
