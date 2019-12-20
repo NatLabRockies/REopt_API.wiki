@@ -12,15 +12,8 @@ Open a terminal and:
     git clone https://github.nrel.gov/REopt/reopt_api.git MY-API-FOLDER
     cd MY-API-FOLDER
 
-You may see something like:
-
-    ruby-2.3.5 is not installed.
-    To install do: 'rvm install ruby-2.3.5'
-
-This can be ignored (it is only needed for the web servers).
-
 You can check which branch you are on with `git status`. It should be
-the master branch.
+the develop branch.
 
 Step 2: Declare Environment Variables
 -------------------------------------
