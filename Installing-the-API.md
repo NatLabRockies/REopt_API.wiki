@@ -210,7 +210,7 @@ here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have
 access to this page, email Dylan Cutler.
 For *external developers*: Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
 
-Step 7 Installing and Configuring Julia
+Step 7: Installing and Configuring Julia
 ---------------------------------------
 
 
@@ -239,25 +239,17 @@ Step 7 Installing and Configuring Julia
     need a text editor like gedit to create a file)
 
 
-### Step 3: IJulia and JuMP Installation
+### Step 8: JuMP and solver Installation
 
 -   Open a terminal and launch julia with the command: `julia`
--   Install IJulia with the following commands:\
+-   Install JuMP with the following commands:\
     `using Pkg`\
-    `Pkg.add("IJulia")`\
     `Pkg.add("JuMP")`\
--   Further help on IJulia notebook:
-    [here](https://github.com/JuliaLang/IJulia.jl)
-    NOTE: IJulia installation is _optional_. For working with reopt_api, you will not need to use IJulia.
-
-### Step 4 Installing Solvers
-
--   Execute the following set of commands:\
     `Pkg.add("Cbc")`\
     `Pkg.add("GLPK")`\
     `Pkg.add("MathOptInterface")`
 
-Step 7: Test the API
+### Step 9: Test the API
 --------------------
 
 Run all test with `python manage.py test`. When tests are run, a new
