@@ -1,5 +1,7 @@
 The REopt Lite API can be served locally for development via a [Docker container](https://github.com/NREL/reopt_api/tree/develop/docker_setup) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine or Docker container.)
 
+> Note: The following were tested on Ubuntu 16.04 (debian) it may work on other Linux  distributions with minor modifications (e.g: Use `yum` pkg manager instead of `apt`/`apt-get`)
+
 
 Step 1: Create Project Directory and Download Git Repo
 ------------------------------------------------------
@@ -27,7 +29,7 @@ MY-API-FOLDER:
     cp .bash_profile ~/.bash_profile
     cp .hscfg ~/.hscfg
 
-    NOTE: If you are using zsh, replace ~/.bash_profile with ~/.zshenv
+> NOTE: If you are using zsh, replace ~/.bash_profile with ~/.zshenv
 
 You then need to point the environment variables in the .bash\_profile
 to the correct directories:
@@ -37,11 +39,11 @@ to the correct directories:
     #------------------------------------------------------------------------------
     #  xpress path 
     #  XPRESSDIR="/usr/local/opt/xpress"
-
+    
     #  path to reopt_api/reo/src for SAM SDK C libraries
     SRC_DIR="~/projects/reopt/webtool/reopt_api/reo/src"
 
-NOTE: add Xpress path ONLY if you have an Xpress license, if not skip adding it. Detailed instructions for setting up Xpress in Step 7 below.
+> NOTE: add Xpress path ONLY if you have an Xpress license, if not skip    adding it. Detailed instructions for setting up Xpress in [Step 7](#step-7-setting-up-xpress) below.
 
 The `XPRESSDIR` is probably correct; but you will need to change the
 `SRC_DIR`. Note that for these changes to take effect you need to either
@@ -51,7 +53,7 @@ Lastly, **using the template provided in the [MY-API-FOLDER](https://github.com/
 
 Step 3: Python 3.6.0 
 ------------------------------------------------------------------------
-    NOTE: Any 3+ version should work but it has been tested with 3.6.0 and all other python and julia dependencies are working well with this version
+> NOTE: Any 3+ version should work but it has been tested with 3.6.0 and all other python and julia dependencies are working well with this version
 
 In a terminal, you can check which version of python you have installed
 with `python --version` If the response is: `Python 3.6.0` you can skip
@@ -96,24 +98,17 @@ Fortunately, there's an
 
 4.3  `virtualenv --python=$(which python3) env`
 
-    NOTE: Virtual environments can be installed into any directory with
-    any name. However, we already have the "env" directory in the
-    .gitignore file so that the virtual environment is not version
-    controlled if it is installed in MY-API-FOLDER.
+> NOTE: Virtual environments can be installed into any directory with     any name. However, we already have the "env" directory in the     .gitignore file so that the virtual environment is not version     controlled if it is installed in MY-API-FOLDER.
 
 4.4  Activate the virtual environment, __which you should do whenever you
-    are using the API__:
+​    are using the API__:
 
-    -   `source env/bin/activate`
-    -   NOTE: If you open a new terminal or command prompt the
-        environment will need to be activated for that session. Also,
-        you can activate the environment from any directory by providing
-        the full path to the `source` command.
+    `source env/bin/activate`
 
-#### FYI
+> NOTE: If you open a new terminal or command prompt the environment will need to be activated for that session. Also, you can activate the environment from any directory by providing the full path to the `source` command.
 
-DO NOT DO THIS NOW, but for future reference, to deactivate the virtual environment,
-simply `deactivate` from any directory.
+> FYI:
+DO NOT DO THIS NOW, but for future reference, to deactivate the virtual environment, simply run `deactivate` from any directory.
 
 Step 5: Install Requirements
 ----------------------------
@@ -179,7 +174,7 @@ following commands in your terminal:
     sudo apt-get update
     sudo apt-get install postgresql postgresql-contrib postgresql-client-common
     postgresql-client
-
+    
     sudo su - postgres
     psql postgres
     CREATE USER reopt WITH PASSWORD 'reopt';
@@ -205,7 +200,7 @@ Step 7: Setting up Xpress
 
 In order to run the API, you'll need to get a license key for Xpress on
 your virtual environment.
- 
+
 For *NREL internal developers*: To do this, please follow the instructions
 here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have access to this page, email Dylan Cutler.
 
