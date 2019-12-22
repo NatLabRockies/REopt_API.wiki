@@ -1,4 +1,4 @@
-The REopt Lite API can be served locally for development via a [Docker container](https://github.com/NREL/reopt_api/tree/develop/docker_setup) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine.)
+The REopt Lite API can be served locally for development via a [Docker container](https://github.com/NREL/reopt_api/tree/develop/docker_setup) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine or Docker container.)
 
 
 Step 1: Create Project Directory and Download Git Repo
@@ -18,7 +18,7 @@ the develop branch.
 Step 2: Declare Environment Variables
 -------------------------------------
 
-Next, you need to copy a couple files to your \$HOME directory (which
+Next, you need to copy a couple of files to your \$HOME directory (which
 has the alias of \~). Assuming that you do not already have a
 `bash_profile` set up (otherwise you will want to copy and paste the
 contents of the REopt API `.bash_profile` into your bash\_profile) from
@@ -27,6 +27,8 @@ MY-API-FOLDER:
     cp .bash_profile ~/.bash_profile
     cp .hscfg ~/.hscfg
 
+    NOTE: If you are using zsh, replace ~/.bash_profile with ~/.zshenv
+
 You then need to point the environment variables in the .bash\_profile
 to the correct directories:
 
@@ -34,11 +36,12 @@ to the correct directories:
     #  Define the following based on your file structure
     #------------------------------------------------------------------------------
     #  xpress path 
-    # (ONLY if you have an Xpress license, if not skip adding this path. Detailed instructions for setting up Xpress are given below)
-    XPRESSDIR="/usr/local/opt/xpress"
+    #  XPRESSDIR="/usr/local/opt/xpress"
 
     #  path to reopt_api/reo/src for SAM SDK C libraries
     SRC_DIR="~/projects/reopt/webtool/reopt_api/reo/src"
+
+NOTE: add Xpress path ONLY if you have an Xpress license, if not skip adding it. Detailed instructions for setting up Xpress in Step 7 below.
 
 The `XPRESSDIR` is probably correct; but you will need to change the
 `SRC_DIR`. Note that for these changes to take effect you need to either
@@ -52,7 +55,7 @@ Step 3: Python 3.6.0
 
 In a terminal, you can check which version of python you have installed
 with `python --version` If the response is: `Python 3.6.0` you can skip
-to Step 3
+Step 3
 
 ### MacOS
 
@@ -87,19 +90,19 @@ Step 4: Virtual Environment
 Fortunately, there's an
 [app](https://virtualenv.pypa.io/en/stable/userguide/) for that.
 
-1.  `pip3 install virtualenv`
+4.1  `pip3 install virtualenv`
 
-2.  `cd` to **MY-API-FOLDER** (if you are not there already)
+4.2  `cd` to **MY-API-FOLDER** (if you are not there already)
 
-3.  `virtualenv --python=$(which python3) env`
+4.3  `virtualenv --python=$(which python3) env`
 
     NOTE: Virtual environments can be installed into any directory with
     any name. However, we already have the "env" directory in the
     .gitignore file so that the virtual environment is not version
     controlled if it is installed in MY-API-FOLDER.
 
-4.  Activate the virtual environment, which you should do whenever you
-    are using the API:
+4.4  Activate the virtual environment, __which you should do whenever you
+    are using the API__:
 
     -   `source env/bin/activate`
     -   NOTE: If you open a new terminal or command prompt the
@@ -155,8 +158,7 @@ environment:
     python manage.py migrate
 
 
-MacOS
-=====
+### MacOS
 
     brew install postgres
 
@@ -169,8 +171,7 @@ following sql commands
     CREATE DATABASE reopt;
     GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 
-Linux
-=====
+### Linux
 
 You can install all the Postgre tools we need by running the
 following commands in your terminal:
@@ -199,31 +200,32 @@ Then in your development environment:
 
     python manage.py migrate
 
-Step 6: Setting up Xpress
+Step 7: Setting up Xpress
 -------------------------
 
 In order to run the API, you'll need to get a license key for Xpress on
 your virtual environment.
  
 For *NREL internal developers*: To do this, please follow the instructions
-here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have
-access to this page, email Dylan Cutler.
+here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have access to this page, email Dylan Cutler.
+
+
 For *external developers*: Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
 
-Step 7: Installing and Configuring Julia
----------------------------------------
-
+Step 8: Installing and Configuring Julia
+-----------------------------------------
+    NOTE: Any 1+ julia version should work but it has been tested with 1.1 and 1.2; all other python and julia dependencies are working well with these versions
 
 -   Linux users: Either download from
-    `<a href="https://julialang.org/downloads" target="blank">`{=html}here`</a>`{=html}
+    [https://julialang.org/downloads](https://julialang.org/downloads)
     or:
 
-    `wget https://julialang-s3.julialang.org/bin/linux/x64/1.0/julia-1.1.1-linux-x86_64.tar.gz`
+    wget https://julialang-s3.julialang.org/bin/linux/x64/1.0/julia-1.1.1-linux-x86_64.tar.gz
 
-    `tar xvzf julia-1.1.1-linux-x86_64.tar.gz`
+    tar xvzf julia-1.1.1-linux-x86_64.tar.gz
 
 -   Mac users: Go to
-    `<a href="https://julialang.org/downloads" target="blank">`{=html}here`</a>`{=html}
+    [https://julialang.org/downloads](https://julialang.org/downloads)
 
     -   download .dmg
     -   manually run
@@ -231,15 +233,8 @@ Step 7: Installing and Configuring Julia
 
 -   Add julia executable to the `PATH` `export PATH=$JULIA_PATH/bin:$PATH`
 
--   Julia configuration setup. When setting up julia, by default a
-    `.julia` folder is created in `$HOME`: `cd $HOME/.julia/`
-    `mkdir config`
-
--   Create a file named startup.jl in the newly created folder (you will
-    need a text editor like gedit to create a file)
-
-
-### Step 8: JuMP and solver Installation
+Step 9: JuMP and solver Installation
+---------------------------------------
 
 -   Open a terminal and launch julia with the command: `julia`
 -   Install JuMP with the following commands:\
@@ -249,7 +244,7 @@ Step 7: Installing and Configuring Julia
     `Pkg.add("GLPK")`\
     `Pkg.add("MathOptInterface")`
 
-### Step 9: Test the API
+Step 10: Test the API
 --------------------
 
 Run all test with `python manage.py test`. When tests are run, a new
