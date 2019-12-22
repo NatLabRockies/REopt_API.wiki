@@ -69,15 +69,10 @@ We have found the cleanest way to install python 3.6.0 is using the pkg
 file from python's
 [website](https://www.python.org/ftp/python/3.6.0/python-3.6.0-macosx10.6.pkg).
 
-#### FYI
-
-Mac computers come with python installed in two locations:
-`/System/Library/Frameworks/Python.framework` and `/usr/bin/python`.
-These should not be modified since Apple and third party apps may depend
-on them.
-[Homebrew](http://docs.python-guide.org/en/latest/starting/install/osx/)
-is a popular option for managing Mac software packages, including python
-versions.
+> FYI: Mac computers come with python installed in two locations: 
+ - `/System/Library/Frameworks/Python.framework` 
+ - `/usr/bin/python` 
+These should not be modified since Apple and third party apps may depend on them. [Homebrew](http://docs.python-guide.org/en/latest/starting/install/osx/) is a popular option for managing Mac software packages, including python versions.
 
 ### Linux
 
@@ -107,8 +102,7 @@ Fortunately, there's an
 
 > NOTE: If you open a new terminal or command prompt the environment will need to be activated for that session. Also, you can activate the environment from any directory by providing the full path to the `source` command.
 
-> FYI:
-DO NOT DO THIS NOW, but for future reference, to deactivate the virtual environment, simply run `deactivate` from any directory.
+> FYI: *_DO NOT DO THIS NOW_*, but for future reference, to deactivate the virtual environment, simply run `deactivate` from any directory.
 
 Step 5: Install Requirements
 ----------------------------
