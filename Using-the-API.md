@@ -11,7 +11,7 @@ At last, if you would like your modifications (bug-fixes or new features) to be 
 In this document, the following questions are answered:
 
 1. [How to add a new model?](#how-to-add-a-new-model)
-2. [What is required to bring new information in?](#what-is -required-to-bring-new-information-in)
+2. [What is required to bring new information in?](#what-is-required-to-bring-new-information-in)
 3. [How does that information pass down to the optimization kernel?](#how-does-that-information-pass-down-to-the-optimization-kernel)
 4. [How to retrieve additional outputs?](#how-to-retrieve-additional-outputs)
 5. [How to add additional workflows?](#how-to-add-additional-workflows)
