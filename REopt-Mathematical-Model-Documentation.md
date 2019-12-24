@@ -1,1 +1,1 @@
-wrds
+A pdf of the mathematical formulation of REopt can be found in the [docs directory](https://github.com/NREL/reopt_api/tree/develop/docs/formulation) along with the latex files used to generate it.
