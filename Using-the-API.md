@@ -13,6 +13,8 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 2. [Where will the new model reside](#finding-the-module-in-which-model-will-reside)?
 
+3. [How does the version-control thing work](#git-work-flow)?
+
 3. [How to test if the intended functionality is working within the model](#creating-new-test)?
 
 4. [How to *actually* code a new feature](#coding-the-new-feature)?!
@@ -119,6 +121,21 @@ The [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-t
 
 ![Figure 2 - Endpoint allocation for new feature](images/allocating_endpoint.PNG)
 
+## Git Work Flow
+
+Before proceeding with the following steps, make sure that you have branched out from your local _develop_ branch. Run the following commands in the terminal for the same (assuming you are in MY-API-FOLDER):
+
+    `git branch`
+
+If the branch is **develop**, then pull the latest from the remote develop using the following command (if your goal is keep your feature  branch updated with the latest development version):
+
+    `git pull remote develop`
+
+Now create a new feature branch (and check it out in parallel) with the name of your choice using the following command:
+
+    `git checkout -b <feature-branch-name-without-spaces>`
+
+ > NOTE: you may want to periodically merge the updates from **remote _develop_** to your feature branch. Be on lookout for merge conflicts when you do so! Refer to this [git-cheatsheet](https://github.github.com/training-kit/downloads/github-git-cheat-sheet.pdf) for learning commands for the periodic updates and more.
 
 
 ## Creating New Test
@@ -133,8 +150,66 @@ Thoroughout the development process, you wil be coming back to this test. By upd
 
 ## Coding the new feature
 
-words 
+Steps (with snapshots of the example code):
+1. Add new inputs and outputs: 
 
+![Figure 4 - adding input](images/adding-input.png)
+
+As shown in Figure 4 above, a new group named **LoadProfileThermal** is created under the **Site** nesting in **nested_inputs.py** file. A new variable named **loads_kw** is created that takes in the time-series input. 
+
+![Figure 5 - adding output](images/adding-output.png)
+
+As shown in Figure 5 above, a new group is created in **nested_ouputs.py** under the **Site** nesting, named **LoadProfileThermal**. A variable named **annual_calculated_kwh** is craeted under this group. This variable change should also be updated in **nested_to_flat.py**. 
+
+> NOTE: notice that the variable name is descriptive enough to convey the information being held in it, it is also appended with **_kwh_** to keep track of the unit. 
+
+
+2. Create/update unit test
+
+This step is being repeated here to show the snapshots and emphasize on the utility of the error messages which the _incomplete_ unit test throws. 
+
+
+When the new input is defined, add it to the unit test **post**, as shown in Figure 6 below:
+
+![Figure 6 - updating input post for unit test](images/unit-test-post.png)
+
+Then create a new test function within the unit test file, as shown in Figure 7 below:
+
+![Figure 7 - updating test function in the unit test](images/unit-test-def.png)
+
+Now when you run the test using:\
+`python manage.py test reo.tests.test_thermal_load.ThermalLoadTest`\
+It will fail. And that's okay. The purpose of running the test before coding the complete feature is to get a feel of missing components by looking at the error messages. See if you find the error message in Figure 8 to be somewhat intuitive! 
+
+![Figure 8 - unit test failing](images/unit-test-error.png)
+
+>NOTE: when you make changes to the code in your newly created _feature branch_, make sure to add and commit the pieces your are coding **often**. The common workflow is to check the status (using  `git status`), add the new files (using  `git add <file-name with relative path>`), and commit them (using  `git commit -m "<succint yet relevant commit message>"`). When you check the status, it shows exactly which new files are added and which ones are modified, see the snapshot in Figure 9 below:
+
+
+![Figure 9](images/git-status-snap.PNG)
+
+3. Update models
+
+When a new variable is created that needs to be saved to the database, it must be added to models. **models.py** is the crux of the Django database interaction. Figure 10 shows an example of adding this new LoadProfileThermal model to models.py:
+
+![Figure 10](images/add-variable-to-models.png)
+
+Then update the **make_response** function in the same file by adding _LoadProfileThermal_ to the `site_keys` list, as shown in Figure 11 below:
+
+![Figre 11](images/update-make-response.png)
+
+At last, migrate the database. 
+> NOTE: before executing the following migration commands, make sure that you are on local database by running the following command:\
+`$APP_ENV`\
+if the output is `local` - you are good. 
+
+Run the following two commands:
+
+`python manage.py makemigrations` 
+
+`python manage.py migrate`
+
+4. 
 
 
 ## Test and test again!
