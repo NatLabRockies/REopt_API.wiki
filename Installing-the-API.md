@@ -232,6 +232,9 @@ Step 9: JuMP and solver Installation
     `Pkg.add("Cbc")`\
     `Pkg.add("GLPK")`\
     `Pkg.add("MathOptInterface")`
+> NOTE - only add Xpress.jl if you have xpress license on your mahicne.    
+    `Pkg.add("Xpress")`
+
 
 Step 10: Test the API
 --------------------
