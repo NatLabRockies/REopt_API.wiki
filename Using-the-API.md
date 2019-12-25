@@ -230,16 +230,37 @@ Following up on the current example (_LoadProfileThermal_), we will add a file, 
 
  Then create an object for holding the output from the _LoadProfileThermal_ model, as shown in Figure 13:
 
-![Figure 13](images/scenario-builder.png).
+![Figure 13](images/scenario-builder.png)
 
-> NOTE: There a few options to propagate the new variables (which weren't provided as inputs but were calculated within the feature model, for example *annual_kwh* in this case). 
+> NOTE: Internal variables which weren't provided as inputs but were calculated within the feature model (for example *annual_kwh* in this case) may also need to saved in the database for retrieval during  post-processing phase. There a couple of options to propagate such variables to the final results:
+- Have the optimization kernel (JuMP model) calculate this variable and return it to the post-processing module along with other outputs.
+- Alternatively, pass on the variable (along with its value) to the JuMP model (`reopt.jl` file) by adding it to the **data_manager.py**, this value can then be retrieved in the post-processing module.
+- OR, save the internal variable to the database within **scenario.py** (this option is shown in Figure 13 above). But it is important to note that database calls within scenario.py increase the execution time. Therefore, it option isn't recommended.  
 
+6. Update data manager
+
+Make sure that the new input variables make it to data_manager's **reopt_inputs** and **reopt_inputs_bau** dictionaries as shown in the Figure 14 below. These inputs are passed on to the optimization kernel (JuMP model).
+
+![Figure 14](images/data-manager.PNG)
+
+
+7. Modify JuMP model
+
+Add/modify the variables, constraints, objective function, and output variables in this model based on your mathematical formulation. Refer to [Mathematical formulation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation) document for further details. 
+
+8. Update result post-processing module
+
+Add another _elif_ clause to read back the results from JuMP Model (Figure 15 below) 
+
+![Figure 15](images/process-results.PNG)
+
+> NOTE: At this point, the feature is complete. Now run the unit test again. Don't be surprise if the test doesn't pass. Read the error message. You will almost certainly have to debug errors before the feature becomes functional as you desire it to, both in python modules and the JuMP model. 
 
 ## Test and test again!
 
 Once the feature development is complete and the code is running without hiccups, run the new unit test you wrote previously using `python manage.py test reo.tests.test_thermal_load.ThermalLoadTest`. Make sure that the expected output matches with the actual one. 
 
-After that, run the complete test-suite using `python manage.py test`. If all the tests are passing in the suite, that means your feature is behaving as intended (and not impacting the funtionality of other features inadvertently). 
+After that, run the complete test-suite using `python manage.py test`. If all the tests are passing in the suite, that means your feature is behaving as intended (and not impacting the functionality of other features inadvertently). 
 
 
 
