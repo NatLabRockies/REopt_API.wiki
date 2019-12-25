@@ -23,7 +23,7 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 
 
->  **NOTE**: Following the suggestions provided in [Development Guidlines](#development-guidelines) section will help your development process get streamlined and effective. 
+>  **NOTE**: Following the suggestions provided in [Development Guidelines](#development-guidelines) section will help your development process get streamlined and effective. 
 
 
 
@@ -67,9 +67,9 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 7. In [scenario builder](https://github.com/NREL/reopt_api/blob/develop/reo/scenario.py), setup the technology and/or load representations defined in the previous step. Scenario builder is called every-time API is called. 
 
-8. Update the [data-manager](https://github.com/NREL/reopt_api/blob/develop/reo/src/data_manager.py) so that the JuMP [optimization kernal](<https://github.com/NREL/reopt_api/blob/develop/reo/src/reopt.jl>) receives the information from the newly created model in a format it currently understands.
+8. Update the [data-manager](https://github.com/NREL/reopt_api/blob/develop/reo/src/data_manager.py) so that the JuMP [optimization kernel](<https://github.com/NREL/reopt_api/blob/develop/reo/src/reopt.jl>) receives the information from the newly created model in a format it currently understands.
 
-9. Update the [optimization kernal](https://github.com/NREL/reopt_api/blob/develop/reo/src/reopt.jl) (JuMP model) with the additional constraints you have formulated for the feature, using the variable names that were defined in the data-manager. Add additional outputs which come with the new feature at the end of the JuMP code.
+9. Update the [optimization kernel](https://github.com/NREL/reopt_api/blob/develop/reo/src/reopt.jl) (JuMP model) with the additional constraints you have formulated for the feature, using the variable names that were defined in the data-manager. Add additional outputs which come with the new feature at the end of the JuMP code.
 
 10. Parse outputs from the optimization kernel in the resulting post-processing [module](https://github.com/NREL/reopt_api/blob/develop/reo/process_results.py), make sure that the newly created outputs are added to nested_outputs.py (Step 5 above)
 
@@ -104,11 +104,11 @@ To answer the questions posed in the beginning of this guide in the context of t
 
 ## Defining the Model
 
-In this step, determine the information required to be fed into the model. We are defining *LoadProfileThermal* as the new feature. It is intended to add thermal load to REopt Lite (the current version only models electric loads). Figure 1 shows an example sketch for determing the input variable options and names. It is important to define the exact set of new inputs and their interactions (notice the use of *OR* in the second block of Figure 1 to understand the interactions). 
+In this step, determine the information required to be fed into the model. We are defining *LoadProfileThermal* as the new feature. It is intended to add thermal load to REopt Lite (the current version only models electric loads). Figure 1 shows an example sketch for determining the input variable options and names. It is important to define the exact set of new inputs and their interactions (notice the use of *OR* in the second block of Figure 1 to understand the interactions). 
 
 Also, note that the good variable names for the REopt code would be descriptive, with units at the end. API inputs follow the **_snake-case_** convention (lower case words separated by underscores).
 
->NOTE: as an exception - for the optimization kernal (JuMP model), the variable name convention is **_CamelCase_**.
+> NOTE: as an exception - for the optimization kernel (JuMP model), the variable name convention is **_CamelCase_**.
 
 ![Figure 1 - Defining the model inputs](images/defining_model.PNG)
 
@@ -140,13 +140,13 @@ Now create a new feature branch (and check it out in parallel) with the name of 
 
 ## Creating New Test
 
-REopt API strongly recommends **_test driven development_** methodology. So,creating a new test dedicated to check the functionality of the new feature is very important. Figure 3 shows the sub-folder under reo endpoint, where you will be adding the new test. Note that the test file names start with _test_ and rest of the words in the test filename are descriptive of the funtionality being tested. 
+REopt API strongly recommends **_test driven development_** methodology. So,creating a new test dedicated to check the functionality of the new feature is very important. Figure 3 shows the sub-folder under reo endpoint, where you will be adding the new test. Note that the test file names start with _test_ and rest of the words in the test filename are descriptive of the functionality being tested. 
 
 ![Figure 3 - Creating a new test](images/unit-test-location.PNG)
 
 The quickest way to get started with writing the test is to copy an existing test file, and rename it (to *test_thermal_load* for this example). Inside the file, make sure to rename the _class_ name (to _ThermalLoadTest_ for this example) and delete all the old tests (the functions starting with _def_). 
 
-Thoroughout the development process, you wil be coming back to this test. By updating the input data (Which may be a json post) with the new inputs you have defined, you will be able to check the functionality as you write various pieces of code to model it from end-to-end. At the end, you will update the *expected* and *obtained* values at the end of the test to compare the actual output with how you expect the model to perform.
+Throughout the development process, you wil be coming back to this test. By updating the input data (Which may be a json post) with the new inputs you have defined, you will be able to check the functionality as you write various pieces of code to model it from end-to-end. At the end, you will update the *expected* and *obtained* values at the end of the test to compare the actual output with how you expect the model to perform.
 
 ## Coding the new feature
 
@@ -159,7 +159,7 @@ As shown in Figure 4 above, a new group named **LoadProfileThermal** is created 
 
 ![Figure 5 - adding output](images/adding-output.png)
 
-As shown in Figure 5 above, a new group is created in **nested_ouputs.py** under the **Site** nesting, named **LoadProfileThermal**. A variable named **annual_calculated_kwh** is craeted under this group. This variable change should also be updated in **nested_to_flat.py**. 
+As shown in Figure 5 above, a new group is created in **nested_outputs.py** under the **Site** nesting, named **LoadProfileThermal**. A variable named **annual_calculated_kwh** is created under this group. This variable change should also be updated in **nested_to_flat.py**. 
 
 > NOTE: notice that the variable name is descriptive enough to convey the information being held in it, it is also appended with **_kwh_** to keep track of the unit. 
 
@@ -183,7 +183,7 @@ It will fail. And that's okay. The purpose of running the test before coding the
 
 ![Figure 8 - unit test failing](images/unit-test-error.png)
 
->NOTE: when you make changes to the code in your newly created _feature branch_, make sure to add and commit the pieces your are coding **often**. The common workflow is to check the status (using  `git status`), add the new files (using  `git add <file-name with relative path>`), and commit them (using  `git commit -m "<succint yet relevant commit message>"`). When you check the status, it shows exactly which new files are added and which ones are modified, see the snapshot in Figure 9 below:
+>NOTE: when you make changes to the code in your newly created _feature branch_, make sure to add and commit the pieces your are coding **often**. The common workflow is to check the status (using  `git status`), add the new files (using  `git add <file-name with relative path>`), and commit them (using  `git commit -m "<succinct yet relevant commit message>"`). When you check the status, it shows exactly which new files are added and which ones are modified, see the snapshot in Figure 9 below:
 
 
 ![Figure 9](images/git-status-snap.PNG)
@@ -196,7 +196,7 @@ When a new variable is created that needs to be saved to the database, it must b
 
 Then update the **make_response** function in the same file by adding _LoadProfileThermal_ to the `site_keys` list, as shown in Figure 11 below:
 
-![Figre 11](images/update-make-response.png)
+![Figure 11](images/update-make-response.png)
 
 At last, migrate the database. 
 > NOTE: before executing the following migration commands, make sure that you are on local database by running the following command:\
@@ -209,14 +209,37 @@ Run the following two commands:
 
 `python manage.py migrate`
 
-4. 
+4. Update technology and/or load representation
+
+The technology models in REopt Lite are constructed in [**techs.py**](https://github.com/NREL/reopt_api/blob/develop/reo/src/techs.py) and if any technology is added in the feature (for the example being discussed here, there is no new generation technology, it is only a new type of load being added). 
+
+For the case when a new technology is added, you may need to code custom steps, such as construction of a production factor list (called prod_factor)from a resource data api, or create time-series load data from profiles or annual inputs. To add such functions, new .py files of these technology models can be added to `My-API-FOLDER/reo/src` folder. 
+
+Following up on the current example (_LoadProfileThermal_), we will add a file, `My-API-FOLDER/reo/src/load_profile_thermal.py` to house a customized model for thermal load. See Figure 12 below for the code-snippet of **load_profile_thermal.py**. This class takes in the user input profile (if given), otherwise constructs list of zeros. Then the annual total thermal load is calculated. Notice, a **dfm** input is passed to the _LoadProfileThermal_ function, which is a **DataManager** object. A method named `add_thermal_load` needs to be added to [data_manager.py](https://github.com/NREL/reopt_api/blob/develop/reo/src/data_manager.py). 
+
+
+![Figure 12](images/load-profile-thermal.png)
+
+ 5. Update scenario builder
+
+ [scenario.py](https://github.com/NREL/reopt_api/blob/develop/reo/scenario.py) initializes all the relevant models for the current scenario (which is specified in the input post). 
+
+ First, import the LoadProfileThermal model created in the previous step using:
+ 
+ `from reo.src.load_profile_thermal import LoadProfileThermal`
+
+ Then create an object for holding the output from the _LoadProfileThermal_ model, as shown in Figure 13:
+
+![Figure 13](images/scenario-builder.png).
+
+> NOTE: There a few options to propagate the new variables (which weren't provided as inputs but were calculated within the feature model, for example *annual_kwh* in this case). 
 
 
 ## Test and test again!
 
 Once the feature development is complete and the code is running without hiccups, run the new unit test you wrote previously using `python manage.py test reo.tests.test_thermal_load.ThermalLoadTest`. Make sure that the expected output matches with the actual one. 
 
-After that, run the complete test-suite using `python manage.py test`. If all the tests are passing in the suite, that means your feature is behaving as intended (and not impacting the funtionality of other features inadvertantly). 
+After that, run the complete test-suite using `python manage.py test`. If all the tests are passing in the suite, that means your feature is behaving as intended (and not impacting the funtionality of other features inadvertently). 
 
 
 
