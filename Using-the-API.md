@@ -282,6 +282,6 @@ After that, run the complete test-suite using `python manage.py test`. If all th
 
 • Don't forget to the migrate the database whenever you add new inputs or outputs to the model
 
-• Commit often;  use succint yet relevant commit messages
+• Commit often;  use succinct yet relevant commit messages
 
 • Issue a pull request into original repository when ready for review
