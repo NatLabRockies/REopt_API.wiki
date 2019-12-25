@@ -1,14 +1,13 @@
 # Using the API
 
-
-
+ 
 If you just want to use the REopt Lite API (and not modify the code or host the API on your own server) then you can access our production version of the API via the [NREL Developer Network](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/).
 
 This guide for modifying the code to build additional functionalities you desire. Please take a look at the [The structure of the API](https://github.com/NREL/reopt_api/wiki) to get an overview of the full software stack before getting started with code-modifications. Also, you will need to have the code downloaded and development environment set-up on your machine to be able to make modifications. For installation instructions refer to [Installing the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API) guide. 
 
 At last, if you would like your modifications (bug-fixes or new features) to be included in the tool, please refer to the [Contributing to REopt Lite](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md) document.
 
-In this guide, a feature development process is described. Firstly, in a succinct yet [step-by-step](#step-by-step-process-for-new-feature-development) format and then a [case study](#example-driven-process-explanation) is presented with an example model where the following questions are answered:
+In this guide, a feature development process is described. Firstly, in a succinct [step-by-step](#step-by-step-process-for-new-feature-development) format and then a [detailed process](#example-driven-process-explanation) is presented with an example model where the following questions are answered:
 
 1. [How to define a new model?](#defining-the-model)
 
@@ -48,7 +47,7 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
    2. Keep updating the test as you develop the feature further.
 
-   > NOTE: Unit test is helpful in multiple ways. The test (or more appropriately the skeleton of the unit test), when complete, will serve as the test-bed to prove that your new feature does what your mathematical formulation says). But during the process of development, keep trying to run the test - the error messages are very helpful in debugging during the development! 
+   > NOTE: Unit test is helpful in multiple ways. The test (or more appropriately the skeleton of the unit test in the beginning), when complete, will serve as the test-bed to prove that your new feature does what your mathematical formulation says. But during the process of development, keep running the test at various stages- the error messages are very helpful in debugging as you develop! 
 
 5. Add new inputs and outputs in the respective .py files - [inputs](https://github.com/NREL/reopt_api/blob/develop/reo/nested_inputs.py) and [outputs](https://github.com/NREL/reopt_api/blob/develop/reo/nested_outputs.py).
 
@@ -56,11 +55,11 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
    > NOTE: whenever a new input or output is added to REopt Lite, it is necessary to add it to the database using the following two commands:
    >
-   > Assuming your terminal is open in the MY-API-FOLDER (as described [here](<https://github.com/NREL/reopt_api/wiki/Installing-the-API>)):
+   > Assuming your terminal is open in the MY-API-FOLDER (the folder is described [here](https://github.com/NREL/reopt_api/wiki/Installing-the-API)):
    >
    > ​    `python manage.py makemigrations`
    >
-   > After running the above command, you will find an automatically created .py file in [migrations](<https://github.com/nrel/reopt_api/tree/develop/reo/migrations) folder for the new input/output. Then run the following command to migrate the database:
+   > After running the above command, you will find an automatically created .py file in [migrations](https://github.com/nrel/reopt_api/tree/develop/reo/migrations) folder for the new input/output. Then run the following command to migrate the database:
    >
    > ​    `python manage.py migrate`
 
@@ -76,7 +75,7 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 12. Run the full test-suite of REopt Lite API using `python manage.py test` to make sure that the newly created feature has not impacted the existing functionalities of the tool
 
-    > NOTE: If you are planning to contribute back to REopt Lite repository, running the full test-suite to show that your enhancement doesn't break existing features is necessary. Even if you don't plan to send a Pull Request, running the full test-suite after completing the feature is a great idea to sanity check the new feature.
+    > NOTE: If you are planning to contribute back to REopt Lite repository, running the full test-suite to show that your enhancement doesn't break existing features is necessary. Even if you don't plan to send a Pull Request, running the full test-suite after completing the feature is a great idea for sanity checking the new feature.
 
 
 
@@ -100,33 +99,49 @@ To answer the questions posed in the beginning of this guide in the context of t
 
 
 
+
 ## Defining the Model
 
-[[images/defining_model]]
+In this step, determine the information required to be fed into the model. We are defining *LoadProfileThermal* as the new feature. It is intended to add thermal load to REopt Lite (the current version only models electric loads). Figure 1 shows an example sketch for determing the input variable options and names. It is important to define the exact set of new inputs and their interactions (notice the use of *OR* in the second block of Figure 1 to understand the interactions). 
+
+Also, note that the good variable names for the REopt code would be descriptive, with units at the end. API inputs follow the **_snake-case_** convention (lower case words separated by underscores).
+
+>NOTE: as an exception - for the optimization kernal (JuMP model), the variable name convention is **_CamelCase_**.
+
+![Figure 1 - Defining the model inputs](images/defining_model.PNG)
+
 
 
 
 ## Finding the Module in which Model will Reside
 
-words
+The [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API) document enlists various endpoints in the REopt API. These endpoints are developed to modularize the framework for performing well-defined sub-tasks relatively independently. **_reo_** is the primary endpoint for running REopt API. Figure 2 shows where LoadProfileThermal model is planned to reside within the *reo* endpoint. 
+
+![Figure 2 - Endpoint allocation for new feature](images/allocating_endpoint.PNG)
 
 
 
 ## Creating New Test
 
-words
+REopt API strongly recommends **_test driven development_** methodology. So,creating a new test dedicated to check the functionality of the new feature is very important. Figure 3 shows the sub-folder under reo endpoint, where you will be adding the new test. Note that the test file names start with _test_ and rest of the words in the test filename are descriptive of the funtionality being tested. 
 
+![Figure 3 - Creating a new test](images/unit-test-location.PNG)
 
+The quickest way to get started with writing the test is to copy an existing test file, and rename it (to *test_thermal_load* for this example). Inside the file, make sure to rename the _class_ name (to _ThermalLoadTest_ for this example) and delete all the old tests (the functions starting with _def_). 
+
+Thoroughout the development process, you wil be coming back to this test. By updating the input data (Which may be a json post) with the new inputs you have defined, you will be able to check the functionality as you write various pieces of code to model it from end-to-end. At the end, you will update the *expected* and *obtained* values at the end of the test to compare the actual output with how you expect the model to perform.
 
 ## Coding the new feature
 
-Having defined the model and found a place for its integration in the existing framework, you are now ready to 
+words 
 
 
 
 ## Test and test again!
 
-works
+Once the feature development is complete and the code is running without hiccups, run the new unit test you wrote previously using `python manage.py test reo.tests.test_thermal_load.ThermalLoadTest`. Make sure that the expected output matches with the actual one. 
+
+After that, run the complete test-suite using `python manage.py test`. If all the tests are passing in the suite, that means your feature is behaving as intended (and not impacting the funtionality of other features inadvertantly). 
 
 
 
