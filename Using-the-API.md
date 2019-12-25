@@ -16,9 +16,9 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 3. [How to test if the intended functionality is working within the model](#creating-new-test)?
 
-4. [How to *actually* code a new feature](#coding-the-new-feature-detailed-explanation)?!
+4. [How to *actually* code a new feature](#coding-the-new-feature)?!
 
-5. [How do I know if the feature is working as intended](#final-step-test-and-test-again)?
+5. [How do I know if the feature is working as intended](#test-and-test-again)?
 
 
 
@@ -118,13 +118,13 @@ words
 
 
 
-## Coding the new feature - detailed explanation
+## Coding the new feature
 
 Having defined the model and found a place for its integration in the existing framework, you are now ready to 
 
 
 
-## Final step - test and test again!
+## Test and test again!
 
 works
 
