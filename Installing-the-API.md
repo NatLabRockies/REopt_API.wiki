@@ -71,7 +71,8 @@ file from python's
 
 > FYI: Mac computers come with python installed in two locations: 
  - `/System/Library/Frameworks/Python.framework` 
- - `/usr/bin/python` 
+ - `/usr/bin/python`
+
 These should not be modified since Apple and third party apps may depend on them. [Homebrew](http://docs.python-guide.org/en/latest/starting/install/osx/) is a popular option for managing Mac software packages, including python versions.
 
 ### Linux
@@ -93,7 +94,7 @@ Fortunately, there's an
 
 4.3  `virtualenv --python=$(which python3) env`
 
-> NOTE: Virtual environments can be installed into any directory with     any name. However, we already have the "env" directory in the     .gitignore file so that the virtual environment is not version     controlled if it is installed in MY-API-FOLDER.
+> NOTE: Virtual environments can be installed into any directory with any name. However, we already have the "env" directory in the .gitignore file so that the virtual environment is not version controlled if it is installed in MY-API-FOLDER.
 
 4.4  Activate the virtual environment, __which you should do whenever you
 ​    are using the API__:
@@ -128,7 +129,7 @@ Start the server with:
 
 Postgre can be installed directly from their
 [website](https://www.postgresql.org/download/), or through your package
-manager.Once you've downloaded and installed PostgreSQL, you will want
+manager. Once you've downloaded and installed PostgreSQL, you will want
 to setup a local database. By default, when PostgreSQL is installed, it
 automatically creates a database user called **postgres**. Using the
 postgres user you will create a local database called "reopt", with a
@@ -151,8 +152,8 @@ environment:
 
     brew install postgres
 
-Once Postgre is installed, you can enter the Postgres command shell
-using `psql postgres`. From the Postgres shell you can execture the
+Once Postgres is installed, you can enter the Postgres command shell
+using `psql postgres`. From the Postgres shell you can execute the
 following sql commands
 
     CREATE USER reopt WITH PASSWORD 'reopt';
@@ -162,7 +163,7 @@ following sql commands
 
 ### Linux
 
-You can install all the Postgre tools we need by running the
+You can install all the Postgres tools we need by running the
 following commands in your terminal:
 
     sudo apt-get update
@@ -195,11 +196,7 @@ Step 7: Setting up Xpress
 In order to run the API, you'll need to get a license key for Xpress on
 your virtual environment.
 
-For *NREL internal developers*: To do this, please follow the instructions
-here: https://github.nrel.gov/dcutler/fico-xpress. If you don't have access to this page, email Dylan Cutler.
-
-
-For *external developers*: Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
+Please arrange for Xpress license if you wish to use this solver. Otherwise, an open-source solver (Cbc) option is provided. 
 
 Step 8: Installing and Configuring Julia
 -----------------------------------------
@@ -209,9 +206,9 @@ Step 8: Installing and Configuring Julia
     [https://julialang.org/downloads](https://julialang.org/downloads)
     or:
 
-    wget https://julialang-s3.julialang.org/bin/linux/x64/1.0/julia-1.1.1-linux-x86_64.tar.gz
+    wget https://julialang-s3.julialang.org/bin/linux/x64/1.2/julia-1.2.0-linux-x86_64.tar.gz
 
-    tar xvzf julia-1.1.1-linux-x86_64.tar.gz
+    tar xvzf julia-1.2.0-linux-x86_64.tar.gz
 
 -   Mac users: Go to
     [https://julialang.org/downloads](https://julialang.org/downloads)
