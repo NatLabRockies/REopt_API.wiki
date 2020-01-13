@@ -127,7 +127,9 @@ Start the server with:
 
 ### PostgreSQL backend database
 
-Postgre can be installed directly from their
+TODO: Should be Postgres 9.6?
+
+Postgres can be installed directly from their
 [website](https://www.postgresql.org/download/), or through your package
 manager. Once you've downloaded and installed PostgreSQL, you will want
 to setup a local database. By default, when PostgreSQL is installed, it
