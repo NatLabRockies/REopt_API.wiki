@@ -6,8 +6,13 @@ We will refer to the root directory for installing everything as **MY-API-FOLDER
 
 Open a terminal and:
 ```
-    git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
-    cd MY-API-FOLDER
+sudo apt update
+sudo apt install -y git python3-pip python3-venv
+git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
+cd MY-API-FOLDER
+python3 -m venv env
+source env/bin/activate
+pip3 install -r requirements.txt
 ```
 You can check which branch you are on with `git status`. It should be
 the develop branch.
@@ -15,6 +20,7 @@ the develop branch.
 Ubuntu 18.04 comes with Python 3.6 installed. It is run via `python3`.
 
 ## Julia dependencies
+There are many ways to install Julia. The REopt API has been tested with Julia 1.2. Downloads are available [here](https://julialang.org/downloads/).
 
 ## Database dependencies
 
