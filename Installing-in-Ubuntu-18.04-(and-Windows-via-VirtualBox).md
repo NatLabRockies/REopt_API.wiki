@@ -79,16 +79,17 @@ There are also many ways to add Julia to your system `$PATH`. One way is to add 
 PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
 export PATH
 ```
-Once Julia is installed you will need to download the necessary packages. If you are using the Xpress solver (and have installed it to your machine) then from MY-API-FOLDER:
+Once Julia is installed you will need to download the necessary packages. **If you are using the Xpress solver** (and have installed it to your machine) then from MY-API-FOLDER:
 ```
-julia
+julia --project
 > ]
-pkg> activate .
 pkg> instantiate
 pkg> (backspace to exit pkg manager)
 > exit()
 ```
 which will use the Manifest.toml to determine and download the Julia packages.
+
+TODO: the following will not work if we use https://github.com/NREL/reopt_api/pull/15
 
 For solvers other than Xpress, you can add the necessary packages explicitly. For example, if you use the Cbc solver:
 ```
@@ -118,6 +119,10 @@ CREATE DATABASE reopt;
 GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 \q
 exit
+```
+Now that the REopt API database is set up, we can migrate all the tables using Django's manage.py function. From MY-API-FOLDER with the virtual environment activated:
+```
+python3 manage.py migrate
 ```
 
 We have also already installed the `redis-server` in the first step. It should be already be running, but you can check by simply executing `redis-server`.
