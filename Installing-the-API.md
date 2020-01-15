@@ -227,13 +227,12 @@ Step 9: JuMP and solver Installation
 -   Open a terminal and launch julia with the command: `julia`
 -   Install JuMP and other packages with the following commands:\
     `using Pkg`\
-> NOTE - only add Xpress.jl if you have xpress license on your machine.  
-    `Pkg.add("Xpress")`\
+    `Pkg.add("Xpress")` - See note below\
     `Pkg.add("JuMP")`\
     `Pkg.add("Cbc")`\
     `Pkg.add("GLPK")`\
     `Pkg.add("MathOptInterface")`
-  
+> NOTE - only add Xpress.jl if you have xpress license on your machine.  
 
 
 Step 10: Test the API
