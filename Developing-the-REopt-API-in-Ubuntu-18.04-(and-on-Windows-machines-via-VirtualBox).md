@@ -16,6 +16,10 @@ pip3 install -r requirements.txt
 ```
 You can check which branch you are on with `git status`. It should be
 the develop branch.
+
+## Setting up user defined parameters
+Within MY-API-FOLDER is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory. Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
+
 ## Python dependencies
 Ubuntu 18.04 comes with Python 3.6 installed. It is run via `python3`.
 
