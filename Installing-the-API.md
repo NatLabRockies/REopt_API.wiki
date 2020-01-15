@@ -7,7 +7,7 @@ Step 1: Create Project Directory and Download Git Repo
 ------------------------------------------------------
 
 We will refer to the root directory for installing everything as
-**MY-API-FOLDER**, which can be anywhere you want.
+**MY-API-FOLDER**, which can be anywhere you want, but make sure you have administrative-rights to this directory.
 
 Open a terminal and:
 
@@ -32,7 +32,7 @@ MY-API-FOLDER:
 > NOTE: If you are using zsh, replace ~/.bash_profile with ~/.zshenv
 
 You then need to point the environment variables in the .bash\_profile
-to the correct directories:
+to the correct directories. Open the .bash\_profile file, which should look like this:
 
     #------------------------------------------------------------------------------
     #  Define the following based on your file structure
@@ -49,7 +49,7 @@ The `XPRESSDIR` is probably correct; but you will need to change the
 `SRC_DIR`. Note that for these changes to take effect you need to either
 `source` them or open a new terminal session.
 
-Lastly, **using the template provided in the [MY-API-FOLDER](https://github.com/NREL/reopt_api/blob/develop/keys.py.template) add a *keys.py* file to the same folder** (these keys aren't version controlled and are unique for the individual developers to access NREL web services).
+Lastly, **using the template provided in the [MY-API-FOLDER](https://github.com/NREL/reopt_api/blob/develop/keys.py.template) add a *keys.py* file to the same folder** (these keys aren't version controlled and are unique for the individual developers to access NREL web services). You will need to obtain your unique developer key from here: https://developer.nrel.gov/docs/api-key/ and replace the DEMO_KEY in the *keys.py* file with that.
 
 Step 3: Python 3.6.0 
 ------------------------------------------------------------------------
@@ -77,7 +77,7 @@ These should not be modified since Apple and third party apps may depend on them
 
 ### Linux
 
-Install python 3.6.0 from your distribution's package manager.
+Install python 3.6.0 from your distribution's package manager. Before installing Python 3.6.0, make sure that your Linux distribution has all of the required system packages to support Python 3.6.0. Research system needs based on your specific Linux distribution.
 
     sudo apt-get update
     sudo apt-get install python3.6
@@ -108,7 +108,7 @@ Fortunately, there's an
 Step 5: Install Requirements
 ----------------------------
 
-`pip install -r requirements.txt`
+`pip3 install -r requirements.txt`
 
 Step 6: Set up database servers
 -------------------------------
@@ -225,13 +225,14 @@ Step 9: JuMP and solver Installation
 ---------------------------------------
 
 -   Open a terminal and launch julia with the command: `julia`
--   Install JuMP with the following commands:\
+-   Install JuMP and other packages with the following commands:\
     `using Pkg`\
+    `Pkg.add("Xpress")`\
     `Pkg.add("JuMP")`\
     `Pkg.add("Cbc")`\
     `Pkg.add("GLPK")`\
     `Pkg.add("MathOptInterface")`
-> NOTE - only add Xpress.jl if you have xpress license on your mahicne.    
+> NOTE - only add Xpress.jl if you have xpress license on your machine.    
     `Pkg.add("Xpress")`
 
 
