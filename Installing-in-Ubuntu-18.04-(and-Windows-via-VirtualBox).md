@@ -4,13 +4,13 @@ These are the recommended instructions for those developing the API on a Windows
 ## Python dependencies
 Ubuntu 18.04 comes with Python 3.6 installed. It is run via `python3`. If you do not have Python 3.6 installed you can get it from [https://www.python.org/downloads/](https://www.python.org/downloads/).
 
-## Cloning the REopt API code
+## Cloning the REopt API code and installing database dependencies
 We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want.
 
 Open a terminal and:
 ```
 sudo apt update
-sudo apt install -y git python3-pip python3-venv postgresql
+sudo apt install -y git python3-pip python3-venv postgresql redis-server
 git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
 cd MY-API-FOLDER
 python3 -m venv env
@@ -89,3 +89,5 @@ GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 \q
 exit
 ```
+
+We have also already installed the `redis-server` in the first step. It should be already be running, but you can check by simply executing `redis-server`.
