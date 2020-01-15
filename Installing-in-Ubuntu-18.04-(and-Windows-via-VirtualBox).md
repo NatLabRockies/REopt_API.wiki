@@ -78,6 +78,14 @@ pkg> (backspace to exit pkg manager)
 > exit()
 ```
 
+Now that Julia and PyCall are installed, we can connect the Python and Julia executables using the `julia` package in Python. This next step must be executed with your Python virtual environment activated so that the correct Python executable gets linked to julia:
+```
+python3
+> import julia
+> julia.install()
+> exit()
+```
+
 ## Database dependencies
 With PostgreSQL installed in the prior steps, one can log into it and set up the REopt API database as follows:
 ```
