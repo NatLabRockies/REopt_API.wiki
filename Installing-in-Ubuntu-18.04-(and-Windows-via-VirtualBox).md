@@ -62,6 +62,7 @@ Once Julia is installed you will need to download the necessary packages. If you
 ```
 julia
 > ]
+pkg> activate .
 pkg> instantiate
 pkg> (backspace to exit pkg manager)
 > exit()
