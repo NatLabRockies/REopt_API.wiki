@@ -56,7 +56,7 @@ which will copy the provided `.bash_profile` to your `$HOME` directory. Note tha
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
 
-Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`.
+Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can remove the lines in the block that says "Comment out the following if you are NOT using the Xpress solver".
 
 TODO: `SOLVER` parameter in .bash_profile, should be `xpress` by default? Depends on a pull request for `dockercompose` branch
 
@@ -72,7 +72,7 @@ The important thing to note here is that the solver you choose also impacts the 
 
 
 ## Julia dependencies
-There are many ways to install Julia. The REopt API has been tested with Julia 1.2. Downloads are available [here](https://julialang.org/downloads/).
+There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. Downloads are available [here](https://julialang.org/downloads/).
 
 There are also many ways to add Julia to your system `$PATH`. One way is to add it in your `~/.bash_profile`, for example:
 ```
