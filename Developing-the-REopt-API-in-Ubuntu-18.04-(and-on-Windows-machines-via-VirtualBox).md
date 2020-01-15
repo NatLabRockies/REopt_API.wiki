@@ -7,7 +7,7 @@ We will refer to the root directory for installing everything as **MY-API-FOLDER
 Open a terminal and:
 ```
 sudo apt update
-sudo apt install -y git python3-pip python3-venv
+sudo apt install -y git python3-pip python3-venv postgresql
 git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
 cd MY-API-FOLDER
 python3 -m venv env
@@ -23,4 +23,14 @@ Ubuntu 18.04 comes with Python 3.6 installed. It is run via `python3`.
 There are many ways to install Julia. The REopt API has been tested with Julia 1.2. Downloads are available [here](https://julialang.org/downloads/).
 
 ## Database dependencies
-
+With PostgreSQL installed in the prior steps, one can log into it and set up the REopt API database as follows:
+```
+sudo su - postgres
+psql postgres
+CREATE USER reopt WITH PASSWORD 'reopt';
+ALTER USER reopt CREATEDB;
+CREATE DATABASE reopt;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
+\q
+exit
+```
