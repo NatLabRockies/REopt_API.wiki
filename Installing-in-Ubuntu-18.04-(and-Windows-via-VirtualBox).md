@@ -2,7 +2,28 @@
 These are the recommended instructions for those developing the API on a Windows or Linux operating system. Windows users will have to start from a [VirtualBox](https://www.virtualbox.org/) and install [Ubuntu 18.04 as the operating system](https://linuxhint.com/install_ubuntu_18-04_virtualbox/). Note that the REopt API has been tested with Python 3.6 and may not work with other versions.
 
 ## Python dependencies
-Ubuntu 18.04 comes with Python 3.6 installed. It is run via `python3`. If you do not have Python 3.6 installed you can get it from [https://www.python.org/downloads/](https://www.python.org/downloads/).
+Ubuntu 18.04 comes with Python 3.6 installed. However, in order to use PyJulia [we must configure Python with `--enable-shared` option](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html).  You can download the Python 3.6 source file from [here](https://www.python.org/downloads/source).
+
+For this example, we will assume that you have placed the unzipped files in `/usr/lib/Python-3.6.10`. There is one [bug](https://bugs.python.org/issue36135) we must address before configuring the Python installation: first, add the following line to the end of `/etc/apt/sources.list`:
+```
+deb-src http://archive.ubuntu.com/ubuntu/ bionic main
+```
+Then
+```
+sudo apt update
+sudo apt-get build-dep python3.6
+```
+
+From the `/usr/lib/Python-3.6.10` directory run:
+```
+./configure --enable-shared
+make
+sudo make altinstall
+```
+This should add the version of Python that you downloaded to the `python3.6` executable. Check with
+```
+python3.6 --version
+```
 
 ## Cloning the REopt API code and installing database dependencies
 We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want.
@@ -13,7 +34,7 @@ sudo apt update
 sudo apt install -y git python3-pip python3-venv postgresql redis-server
 git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
 cd MY-API-FOLDER
-python3 -m venv env
+python3.6 -m venv env
 source env/bin/activate
 pip3 install -r requirements.txt
 ```
