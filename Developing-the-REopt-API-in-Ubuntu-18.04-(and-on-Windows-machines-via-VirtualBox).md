@@ -18,7 +18,21 @@ You can check which branch you are on with `git status`. It should be
 the develop branch.
 
 ## Setting up user defined parameters
+
+### keys.py
 Within MY-API-FOLDER is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory. Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
+
+
+### .bash_profile
+A template for a `.bash_profile` has been provided for users. The `.bash_profile` sets environment variables that the REopt API relies on. If you have not already defined your own `.bash_profile` then you can simply:
+```
+cp path/to/MY-API-FOLDER/.bash_profile ~
+```
+which will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
+
+**You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
+
+Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`.
 
 ## Python dependencies
 Ubuntu 18.04 comes with Python 3.6 installed. It is run via `python3`.
