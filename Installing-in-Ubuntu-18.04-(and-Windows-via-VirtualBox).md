@@ -31,7 +31,7 @@ This should add the version of Python that you downloaded to the `python3.6` exe
 python3.6 --version
 ```
 
-## Cloning the REopt API code and installing database dependencies
+## Cloning the REopt API code and installing Python packages
 We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want.
 
 Open a terminal and:
