@@ -229,19 +229,3 @@ Step 10: Test the API
 Run all test with `python manage.py test`. When tests are run, a new
 PostgreSQL database will be created, with `test_` prepended to the
 `NAME` defined in dev\_settings.py.
-
-#### FYI
-
-A good option to know is `--failfast`, as in:
-
-    python manage.py test --failfast
-
-which will stop the test suite as soon as one test fails or errors.
-
-You can also test individual apps:
-
-    python manage.py test reo.tests
-
-Or an individual test function:
-
-    python manage.py test reo.tests.test_wind
