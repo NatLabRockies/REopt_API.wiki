@@ -133,8 +133,6 @@ Start the server with:
 
 ### PostgreSQL backend database
 
-TODO: Should be Postgres 9.6?
-
 Postgres can be installed directly from their
 [website](https://www.postgresql.org/download/), or through your package
 manager. Once you've downloaded and installed PostgreSQL, you will want
@@ -145,10 +143,6 @@ username "reopt", and password "reopt":
 
 Once it is installed you will need to create a database and user. The
 database name, user name and password are all "reopt"
-
-Working with PostgreSQL can be tricky. Here are a few good resources:
-[link1](https://www.codementor.io/engineerapart/getting-started-with-postgresql-on-mac-osx-are8jcopb)
-[link2](https://www.a2hosting.com/kb/developer-corner/postgresql/managing-postgresql-databases-and-users-from-the-command-line)
 
 Once your PostgreSQL server is up and running, in your development
 environment:
@@ -185,18 +179,6 @@ following commands in your terminal:
     CREATE DATABASE reopt;
     GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 
-
-#### FYI
-
-If you totally bugger up your local PostgreSQL database during
-development, log into psql and:
-
-    drop database reopt;
-    create database reopt;
-
-Then in your development environment:
-
-    python manage.py migrate
 
 Step 7: Setting up Xpress
 -------------------------
