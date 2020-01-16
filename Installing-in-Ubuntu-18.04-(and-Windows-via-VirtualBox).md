@@ -85,7 +85,7 @@ There are also many ways to add Julia to your system `$PATH`. One way is to add 
 PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
 export PATH
 ```
-Once Julia is installed you will need to download the necessary packages. **If you are using the Xpress solver** (and have installed it to your machine) then from MY-API-FOLDER:
+Once Julia is installed you will need to download the necessary packages. **If you are using the Xpress solver** (and have installed it to your machine) then from MY-API-FOLDER _with the Python virtual environment activated_:
 ```
 julia --project
 > ]
