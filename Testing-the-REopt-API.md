@@ -1,0 +1,1 @@
+The REopt API has a built-in testing framework, where each Django app has a `test` directory that is run automatically via the Django manage.py function.
