@@ -45,3 +45,4 @@ The important thing to note here is that the solver you choose also impacts the 
 There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3.
 
 ## 6 Database dependencies
+
