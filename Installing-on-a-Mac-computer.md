@@ -1,4 +1,47 @@
 These are the recommended instructions for those developing the API on a Macintosh computer.
 
-# Python dependencies
+At high level the steps are:
+1. Install and configure Python 3.6 with shared libraries enabled (for compatibility with PyJulia)
+2. Clone the REopt API repository and install Python packages within a virtual environment
+3. Set up user/environment specific variables
+4. Choose a solver/optimizer (and install it if you have not already)
+5. Install Julia and necessary packages (depends on solver)
+6. Install and set up database dependencies
+
+## 1. Python dependencies
 The REopt API has been tested with Python 3.6 and may not work with other versions.  The Python build that you use must also be configured with `--enable-shared` [in order to work with PyJulia](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html).
+
+## 2. Cloning the REopt API code and installing Python packages
+
+## 3 Setting up user defined parameters
+### keys.py
+Within MY-API-FOLDER is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory. Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
+
+
+### .bash_profile
+A template for a `.bash_profile` has been provided for users. The `.bash_profile` sets environment variables that the REopt API relies on. If you have not already defined your own `.bash_profile` then you can simply:
+```
+cp path/to/MY-API-FOLDER/.bash_profile ~
+```
+which will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
+
+**You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
+
+Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can remove the lines in the block that says "Comment out the following if you are NOT using the Xpress solver".
+
+TODO: `SOLVER` parameter in .bash_profile, should be `xpress` by default? Depends on a pull request for `dockercompose` branch
+
+## 4 Solver dependencies
+The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
+- Xpress (commercial and academic licenses)
+- CBC (no license required)
+- SCIP (free license)
+- Gurobi (commercial and academic licenses)
+- CPLEX (commercial and academic licenses)
+
+The important thing to note here is that the solver you choose also impacts the Julia package that you need to install: each solver has a corresponding Julia package. For example, the Xpress solver relies on [Xpress.jl](https://github.com/JuliaOpt/Xpress.jl) to act as an interface between Julia and Xpress.
+
+## 5 Julia dependencies
+There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3.
+
+## 6 Database dependencies
