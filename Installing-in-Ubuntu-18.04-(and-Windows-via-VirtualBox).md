@@ -4,10 +4,16 @@ These are the recommended instructions for those developing the API on a Windows
 ## Python dependencies
 Ubuntu 18.04 comes with Python 3.6 installed. However, in order to use PyJulia [we must configure Python with `--enable-shared` option](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html).  You can download the Python 3.6 source file from [here](https://www.python.org/downloads/source).
 
-For this example, we will assume that you have placed the unzipped files in `/usr/lib/Python-3.6.10`. There is one [bug](https://bugs.python.org/issue36135) we must address before configuring the Python installation: first, add the following line to the end of `/etc/apt/sources.list`:
+For this example, we will assume that you have placed the unzipped files in `/usr/lib/Python-3.6.10`. There is one [bug](https://bugs.python.org/issue36135) we must address before configuring the Python installation: first, add the the text `deb-src http://archive.ubuntu.com/ubuntu/ bionic main` to the end of `/etc/apt/sources.list`:
 ```
-deb-src http://archive.ubuntu.com/ubuntu/ bionic main
+sudo vi /etc/apt/sources.list
 ```
+1. Press "shift+GG" (to go to end of file)
+2. Press "o" to insert line
+3. Type in `deb-src http://archive.ubuntu.com/ubuntu/ bionic main`
+4. Press Escape
+5. Type ":wq" and hit enter
+
 Then
 ```
 sudo apt update
@@ -125,4 +131,4 @@ Now that the REopt API database is set up, we can migrate all the tables using D
 python3 manage.py migrate
 ```
 
-We have also already installed the `redis-server` in the first step. It should be already be running, but you can check by simply executing `redis-server`.
+We have also already installed the `redis-server` in the first step. It should already be running, but you can check by simply executing `redis-server`.
