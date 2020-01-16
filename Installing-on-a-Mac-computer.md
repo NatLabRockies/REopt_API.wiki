@@ -12,6 +12,20 @@ At high level the steps are:
 The REopt API has been tested with Python 3.6 and may not work with other versions.  The Python build that you use must also be configured with `--enable-shared` [in order to work with PyJulia](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html).
 
 ## 2. Cloning the REopt API code and installing Python packages
+We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want.
+
+Open a terminal and:
+```
+git clone https://github.com/nrel/reopt_api.git MY-API-FOLDER
+cd MY-API-FOLDER
+python3.6 -m venv env
+source env/bin/activate
+pip3 install -r requirements.txt
+```
+You can check which branch you are on with `git status`. It should be
+the develop branch.
+
+(Note that you can deactivate the virtual environment with the `deactivate` command - but don't do that now!)
 
 ## 3 Setting up user defined parameters
 ### keys.py
