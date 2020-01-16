@@ -1,4 +1,4 @@
-# Using the API
+# Developing the API
 
  
 If you just want to use the REopt Lite API (and not modify the code or host the API on your own server) then you can access our production version of the API via the [NREL Developer Network](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/).
