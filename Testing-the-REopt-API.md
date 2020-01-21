@@ -1,5 +1,7 @@
 The REopt API has a built-in testing framework, where each Django app has a `test` directory that is run automatically via the Django manage.py function. _All examples provided here assume that you are in the directory that you cloned the REopt API into (the same directory as manage.py) and that you have the python virtual environment activated_.
 
+Note that the test framework does not rely on the Celery nor Redis servers. Tasks are run in "eager" mode when testing and are not managed. Also, tests do not affect your "reopt" Postgres database - the test framework creates a test database for the tests and then deletes after the tests complete.
+
 To run the full test suite:
 ```
 python manage.py test
