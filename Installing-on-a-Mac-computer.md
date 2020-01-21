@@ -92,6 +92,7 @@ Depending on the solver you are using, also add _one_ of the following:
 - `Pkg.add("Gurobi")`
 - `Pkg.add("CPLEX")`
 
+
 ## 6 Database dependencies
 
 ### PostgreSQL
