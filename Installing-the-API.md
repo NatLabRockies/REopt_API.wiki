@@ -7,7 +7,7 @@ There are separate instructions for [Mac](https://github.com/NREL/reopt_api/wiki
 4. Choose a solver/optimizer (and install it if you have not already)
 5. Install Julia and necessary packages (depends on solver)
 6. Install and set up database dependencies
-
+7. Test
 
 Step 1: Create Project Directory and Download Git Repo
 ------------------------------------------------------
