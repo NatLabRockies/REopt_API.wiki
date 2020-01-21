@@ -91,3 +91,6 @@ You can also achieve the previous steps in the pgAdmin GUI.
 
 ### Redis
 The instructions for downloading Redis can be found [here](https://redis.io) and quick-start install instructions can be found [here](https://redis.io/topics/quickstart).
+
+## 7. Test your API installation
+See the [Wiki page on testing](https://github.com/NREL/reopt_api/wiki/Testing-the-REopt-API) for how to test the API. If you are using an open-source solver then it is recommended that you only run some select tests. With a commercial solver all tests can complete in approximately 20-30 minutes - but open source solvers will take several hours or more.
