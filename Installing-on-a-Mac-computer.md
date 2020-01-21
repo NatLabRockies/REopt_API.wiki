@@ -56,7 +56,19 @@ The REopt API has a mixed-integer linear program (MILP) at its core, which relie
 The important thing to note here is that the solver you choose also impacts the Julia package that you need to install: each solver has a corresponding Julia package. For example, the Xpress solver relies on [Xpress.jl](https://github.com/JuliaOpt/Xpress.jl) to act as an interface between Julia and Xpress.
 
 ## 5 Julia dependencies
-There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3.
+There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. [Here](https://julialang.org/downloads/) is a link to the Julia downloads page.
+
+Once Python and all of the required packages are installed, and Julia is running from your command line (you might need to add Julia to your `PATH`), you need to start `python` from within the virtual environment that you created earlier and:
+```
+import Julia
+julia.install()
+```
+You should expect to see something like:
+```
+ArgumentError: Package PyCall not found in current path:
+│    - Run `import Pkg; Pkg.add("PyCall")` to install the PyCall package.
+```
+However, **the julia.install() function will add PyCall for you**.
 
 ## 6 Database dependencies
 
