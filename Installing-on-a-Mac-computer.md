@@ -62,6 +62,7 @@ Once Python and all of the required packages are installed, and Julia is running
 ```
 import Julia
 julia.install()
+exit()
 ```
 You should expect to see something like:
 ```
