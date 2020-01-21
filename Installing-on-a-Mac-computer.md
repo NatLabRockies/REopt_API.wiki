@@ -61,11 +61,13 @@ The important thing to note here is that the solver you choose also impacts the 
 ## 5 Julia dependencies
 There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. [Here](https://julialang.org/downloads/) is a link to the Julia downloads page.
 
-Once Python and all of the required packages are installed, and Julia is running from your command line (you might need to add Julia to your `PATH`), you need to start `python` from within the virtual environment that you created earlier and:
+### Connect Julia with Python
+Once Python and all of the required packages are installed, and Julia is running from your command line (you might need to add Julia to your `PATH`), from within the virtual environment that you created earlier:
 ```
-import Julia
-julia.install()
-exit()
+python
+>> import Julia
+>> julia.install()
+>> exit()
 ```
 You should expect to see something like:
 ```
@@ -73,6 +75,22 @@ ArgumentError: Package PyCall not found in current path:
 │    - Run `import Pkg; Pkg.add("PyCall")` to install the PyCall package.
 ```
 However, **the julia.install() function will add PyCall for you**.
+
+### Julia Packages
+-   Open a terminal and launch julia with the command: `julia`
+-   Install JuMP and other packages with the following commands:\
+```
+using Pkg
+Pkg.add("JuMP")
+Pkg.add("AxisArrays")
+Pkg.add("MathOptInterface")
+```
+Depending on the solver you are using, also add _one_ of the following:
+- `Pkg.add("Xpress")`
+- `Pkg.add("Cbc")`
+- `Pkg.add("SCIP")`
+- `Pkg.add("Gurobi")`
+- `Pkg.add("CPLEX")`
 
 ## 6 Database dependencies
 
