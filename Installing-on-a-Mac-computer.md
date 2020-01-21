@@ -10,7 +10,15 @@ At high level the steps are:
 7. Test
 
 ## 1. Python dependencies
-The REopt API has been tested with Python 3.6 and may not work with other versions.  The Python build that you use must also be configured with `--enable-shared` [in order to work with PyJulia](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html). Fortunately, the .dmg files provided by Python.org are configured with `--enable-shared`.
+The REopt API has been tested with Python 3.6 and may not work with other versions. There are many ways to install Python 3.6 on a Mac. See the [Python.org downloads page](https://www.python.org/downloads/mac-osx/) for more.
+
+The Python build that you use must be configured with `--enable-shared` [in order to work with PyJulia](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html). Fortunately, the .dmg files provided by Python.org are configured with `--enable-shared`.
+
+> FYI: Mac computers come with python installed in two locations: 
+ - `/System/Library/Frameworks/Python.framework` 
+ - `/usr/bin/python`
+
+These should not be modified since Apple and third party apps may depend on them. [Homebrew](http://docs.python-guide.org/en/latest/starting/install/osx/) is a popular option for managing Mac software packages, including python versions.
 
 ## 2. Cloning the REopt API code and installing Python packages
 We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want. Note that if you exclude MY-API-FOLDER from the end of the `git clone` command then the repo will be cloned into a folder named "repot_api" by default.
