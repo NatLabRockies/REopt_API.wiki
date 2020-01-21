@@ -109,6 +109,12 @@ GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 
 You can also achieve the previous steps in the pgAdmin GUI.
 
+Once you have set up the database, from within the activated python environment run:
+```
+python manage.py migrate
+```
+which will set up all the tables in the `reopt` database for the API.
+
 ### Redis
 The instructions for downloading Redis can be found [here](https://redis.io) and quick-start install instructions can be found [here](https://redis.io/topics/quickstart).
 
