@@ -60,3 +60,5 @@ There are many ways to install Julia. The REopt API has been tested with Julia 1
 
 ## 6 Database dependencies
 
+### PostgreSQL
+There are a few options for installing PostgreSQL onto a Mac computer. See the [PostgreSQL download page](https://www.postgresql.org/download/macosx/) for options.
