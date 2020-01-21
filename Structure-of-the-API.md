@@ -19,3 +19,4 @@ The steps behind an optimization are:
 5. `reo/process_results.py` processes the outputs from the two REopt tasks and saves them to database.
 
 ## Other API endpoints
+Please see the documentation at [developer.nrel.gov](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/) for more on the API and how to use it.
