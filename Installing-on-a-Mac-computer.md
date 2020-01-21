@@ -7,6 +7,7 @@ At high level the steps are:
 4. Choose a solver/optimizer (and install it if you have not already)
 5. Install Julia and necessary packages (depends on solver)
 6. Install and set up database dependencies
+7. Test
 
 ## 1. Python dependencies
 The REopt API has been tested with Python 3.6 and may not work with other versions.  The Python build that you use must also be configured with `--enable-shared` [in order to work with PyJulia](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html). Fortunately, the .dmg files provided by Python.org are configured with `--enable-shared`.
