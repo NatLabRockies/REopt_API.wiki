@@ -100,20 +100,22 @@ There are a few options for installing PostgreSQL onto a Mac computer. See the [
 
 Once PostgreSQL is installed, you need to add a user and create a new database. The following are the commands for doing so via the command line in `psql` as user `postgres` (assuming you have fresh PostgreSQL installation):
 ```
-CREATE USER reopt WITH PASSWORD 'reopt';
-ALTER USER reopt CREATEDB;
+CREATE USER reopt_api WITH PASSWORD 'reopt';
+ALTER USER reopt_api CREATEDB;
 CREATE DATABASE reopt;
-GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt_api;
 \q
 ```
 
-You can also achieve the previous steps in the pgAdmin GUI.
+You can also achieve the previous steps in the pgAdmin GUI. 
+Note: **if you installed the [Postgres.app](https://postgresapp.com) you will also need to install the command line tools**.
 
 Once you have set up the database, from within the activated python environment run:
 ```
 python manage.py migrate
 ```
 which will set up all the tables in the `reopt` database for the API.
+
 
 ### Redis
 The instructions for downloading Redis can be found [here](https://redis.io) and quick-start install instructions can be found [here](https://redis.io/topics/quickstart).
