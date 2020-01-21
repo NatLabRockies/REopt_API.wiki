@@ -122,3 +122,9 @@ The instructions for downloading Redis can be found [here](https://redis.io) and
 
 ## 7. Test your API installation
 See the [Wiki page on testing](https://github.com/NREL/reopt_api/wiki/Testing-the-REopt-API) for how to test the API. If you are using an open-source solver then it is recommended that you only run some select tests. With a commercial solver all tests can complete in approximately 20-30 minutes - but open source solvers will take several hours or more.
+
+You can also test your API directly with your own POST's. To do so you will need to start all the necessary servers. In separate terminal windows you need to run:
+- `python manage.py runserver`
+- `redis-server`
+- `celery -A reopt_api worker --loglevel=info`
+For more on all of these pieces see [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API).
