@@ -1,6 +1,15 @@
 # Install instructions for Windows and Linux developers
 These are the recommended instructions for those developing the API on a Windows or Linux operating system. Windows users will have to start from a [VirtualBox](https://www.virtualbox.org/) and install [Ubuntu 18.04 as the operating system](https://linuxhint.com/install_ubuntu_18-04_virtualbox/). Note that the REopt API has been tested with Python 3.6 and may not work with other versions.
 
+At high level the steps are:
+1. Install and configure Python 3.6 with shared libraries enabled (for compatibility with PyJulia)
+2. Clone the REopt API repository and install Python packages within a virtual environment
+3. Set up user/environment specific variables
+4. Choose a solver/optimizer (and install it if you have not already)
+5. Install Julia and necessary packages (depends on solver)
+6. Install and set up database dependencies
+7. Test
+
 ## 1. Python dependencies
 Ubuntu 18.04 comes with Python 3.6 installed. However, in order to use PyJulia [we must configure Python with `--enable-shared` option](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html).  You can download the Python 3.6 source file from [here](https://www.python.org/downloads/source).
 
