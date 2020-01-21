@@ -48,6 +48,13 @@ Also note that environment variables for using the FICO Xpress solver are define
 
 TODO: `SOLVER` parameter in .bash_profile, should be `xpress` by default? Depends on a pull request for `dockercompose` branch
 
+### .hscfg
+To use the WindToolKit API you must copy the provided configuration file to your home directory:
+```
+cp .hscfg ~/.hscfg
+```
+**TODO: is the API key in .hscfg okay to share with public?**
+
 ## 4 Solver dependencies
 The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
 - Xpress (commercial and academic licenses)
