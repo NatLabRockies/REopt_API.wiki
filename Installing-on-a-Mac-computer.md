@@ -64,4 +64,4 @@ There are many ways to install Julia. The REopt API has been tested with Julia 1
 There are a few options for installing PostgreSQL onto a Mac computer. See the [PostgreSQL download page](https://www.postgresql.org/download/macosx/) for options.
 
 ### Redis
-Redis recommends building from source in order to get the latest version. The instructions can be found [here](https://redis.io/topics/quickstart).
+The instructions for installing Redis can be found [here](https://redis.io). Note that you will need to run `redis-server` in order to use the API.
