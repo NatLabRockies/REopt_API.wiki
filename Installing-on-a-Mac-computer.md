@@ -12,7 +12,7 @@ At high level the steps are:
 The REopt API has been tested with Python 3.6 and may not work with other versions.  The Python build that you use must also be configured with `--enable-shared` [in order to work with PyJulia](https://pyjulia.readthedocs.io/en/latest/troubleshooting.html).
 
 ## 2. Cloning the REopt API code and installing Python packages
-We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want.
+We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want. Note that if you exclude MY-API-FOLDER from the end of the `git clone` command then the repo will be cloned into a folder named "repot_api" by default.
 
 Open a terminal and:
 ```
