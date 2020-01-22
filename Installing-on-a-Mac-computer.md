@@ -52,9 +52,8 @@ Note that the bash terminal must be restarted for the new environment variables 
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
 
-Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can remove or comment out the lines in the block that says "Comment out the following if you are NOT using the Xpress solver".
+Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can leave the Xpress path variables commented out.
 
-TODO: `SOLVER` parameter in .bash_profile, should be `xpress` by default? Depends on a pull request for `dockercompose` branch
 
 ### .hscfg
 To use the WindToolKit API you must copy the provided configuration file to your home directory:
