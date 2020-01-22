@@ -46,9 +46,7 @@ A template for a `.bash_profile` has been provided for users. The `.bash_profile
 ```
 cp path/to/MY-API-FOLDER/.bash_profile ~
 ```
-which will copy the provided `.bash_profile` to your `$HOME` directory. 
-
-Note that the bash terminal must be restarted for the new environment variables to be sourced from the `~/.bash_profile` (or you can run `source ~/.bash_profile` within your current terminal session). 
+which will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be restarted for the new environment variables to be sourced from the `~/.bash_profile` (or you can run `source ~/.bash_profile` within your current terminal session). 
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
 
@@ -75,37 +73,31 @@ The important thing to note here is that the solver you choose also impacts the 
 ## 5 Julia dependencies
 There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. [Here](https://julialang.org/downloads/) is a link to the Julia downloads page.
 
-### Connect Julia with Python
-Once Python and all of the required packages are installed, and Julia is running from your command line (you might need to add Julia to your `PATH`), from within the virtual environment that you created earlier:
+There are also many ways to add Julia to your system `$PATH`. One way is to add it in your `~/.bash_profile`, for example:
 ```
-python
->> import Julia
->> julia.install()
->> exit()
+PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
+export PATH
 ```
-You should expect to see something like:
-```
-ArgumentError: Package PyCall not found in current path:
-│    - Run `import Pkg; Pkg.add("PyCall")` to install the PyCall package.
-```
-However, **the julia.install() function will add PyCall for you**.
 
-### Julia Packages
--   Open a terminal and launch julia with the command: `julia`
--   Install JuMP and other packages with the following commands:\
+Once Julia is installed you will need to download the necessary packages. We currently support Cbc, SCIP and Xpress solvers, and each of them have their own julia environment. From MY-API-FOLDER with the _Python virtual environment activated_, run the following command to install all the packages to use the api with the Cbc solver:
 ```
-using Pkg
-Pkg.add("JuMP")
-Pkg.add("AxisArrays")
-Pkg.add("MathOptInterface")
+julia --project="./julia_envs/Cbc"
+> ]
+pkg> instantiate
+pkg> (backspace to exit pkg manager)
+> exit()
 ```
-Depending on the solver you are using, also add _one_ of the following:
-- `Pkg.add("Xpress")`
-- `Pkg.add("Cbc")`
-- `Pkg.add("SCIP")`
-- `Pkg.add("Gurobi")`
-- `Pkg.add("CPLEX")`
+If you would like to use SCIP or Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_envs/Xpress"`) and run the other commands in order. 
 
+> If would like use an unsupported solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the julia package for your solver. You can also open an issue and we can work with you to get your desired solver working.
+
+Now that Julia and PyCall are installed, we can connect the Python and Julia executables using the `julia` package in Python. This next step must be executed with your Python virtual environment activated so that the correct Python executable gets linked to julia:
+```
+python3
+> import julia
+> julia.install()
+> exit()
+```
 
 ## 6 Database dependencies
 
