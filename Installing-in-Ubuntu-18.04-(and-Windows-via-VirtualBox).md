@@ -71,9 +71,8 @@ which will copy the provided `.bash_profile` to your `$HOME` directory. Note tha
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
 
-Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can remove the lines in the block that says "Comment out the following if you are NOT using the Xpress solver".
+Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can leave the Xpress path variables commented out.
 
-TODO: `SOLVER` parameter in .bash_profile, should be `xpress` by default? Depends on a pull request for `dockercompose` branch
 
 ## 4. Solver dependencies
 The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
