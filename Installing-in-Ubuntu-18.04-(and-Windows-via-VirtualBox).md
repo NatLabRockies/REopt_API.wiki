@@ -93,26 +93,17 @@ There are also many ways to add Julia to your system `$PATH`. One way is to add 
 PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
 export PATH
 ```
-Once Julia is installed you will need to download the necessary packages. **If you are using the Xpress solver** (and have installed it to your machine) then from MY-API-FOLDER _with the Python virtual environment activated_:
+Once Julia is installed you will need to download the necessary packages. We currently support Cbc, SCIP and Xpress solvers, and each of them have their own julia environment. From MY-API-FOLDER with the _Python virtual environment activated_, run the following command to install all the packages to use the api with the Cbc solver:
 ```
-julia --project
+julia --project="./julia_envs/Cbc"
 > ]
 pkg> instantiate
 pkg> (backspace to exit pkg manager)
 > exit()
 ```
-which will use the Manifest.toml to determine and download the Julia packages.
+If you would like to use SCIP or Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_envs/Xpress"`) and run the other commands in order. 
 
-TODO: the following will not work if we use https://github.com/NREL/reopt_api/pull/15
-
-For solvers other than Xpress, you can add the necessary packages explicitly. For example, if you use the Cbc solver:
-```
-julia
-> ]
-pkg> add MathOptInterface AxisArrays JuMP PyCall Cbc
-pkg> (backspace to exit pkg manager)
-> exit()
-```
+> If would like use an unsupported solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the julia package for your solver. You can also open an issue and we can work with you to get your desired solver working.
 
 Now that Julia and PyCall are installed, we can connect the Python and Julia executables using the `julia` package in Python. This next step must be executed with your Python virtual environment activated so that the correct Python executable gets linked to julia:
 ```
