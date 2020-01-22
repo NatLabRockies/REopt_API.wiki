@@ -41,7 +41,7 @@ python3.6 --version
 ```
 
 ## 2. Cloning the REopt API code and installing Python packages
-We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want.
+We will refer to the root directory for installing everything as **MY-API-FOLDER**, which can be anywhere you want. Note that if you exclude MY-API-FOLDER from the end of the `git clone` command then the repo will be cloned into a folder named "repot_api" by default.
 
 Open a terminal and:
 ```
@@ -55,6 +55,8 @@ pip3 install -r requirements.txt
 ```
 You can check which branch you are on with `git status`. It should be
 the develop branch.
+
+(Note that you can deactivate the virtual environment with the `deactivate` command - but don't do that now!)
 
 ## 3. Setting up user defined parameters
 
@@ -73,6 +75,12 @@ which will copy the provided `.bash_profile` to your `$HOME` directory. Note tha
 
 Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can leave the Xpress path variables commented out.
 
+### .hscfg
+To use the WindToolKit API you must copy the provided configuration file to your home directory:
+```
+cp .hscfg ~/.hscfg
+```
+**TODO: is the API key in .hscfg okay to share with public?**
 
 ## 4. Solver dependencies
 The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
