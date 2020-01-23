@@ -69,7 +69,7 @@ A template for a `.bash_profile` has been provided for users. The `.bash_profile
 ```
 cp path/to/MY-API-FOLDER/.bash_profile ~
 ```
-which will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
+whic will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
 
@@ -91,7 +91,6 @@ The REopt API has a mixed-integer linear program (MILP) at its core, which relie
 - CPLEX (commercial and academic licenses)
 
 The important thing to note here is that the solver you choose also impacts the Julia package that you need to install: each solver has a corresponding Julia package. For example, the Xpress solver relies on [Xpress.jl](https://github.com/JuliaOpt/Xpress.jl) to act as an interface between Julia and Xpress.
-
 
 ## 5. Julia dependencies
 There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. Downloads are available [here](https://julialang.org/downloads/).
@@ -131,7 +130,6 @@ ALTER USER reopt CREATEDB;
 CREATE DATABASE reopt;
 GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 \q
-exit
 ```
 Now that the REopt API database is set up, we can migrate all the tables using Django's manage.py function. From MY-API-FOLDER with the virtual environment activated:
 ```

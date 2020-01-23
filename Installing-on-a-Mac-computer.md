@@ -36,7 +36,8 @@ the develop branch.
 
 (Note that you can deactivate the virtual environment with the `deactivate` command - but don't do that now!)
 
-## 3 Setting up user defined parameters
+## 3. Setting up user defined parameters
+
 ### keys.py
 Within MY-API-FOLDER is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory. Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
 
@@ -52,7 +53,6 @@ which will copy the provided `.bash_profile` to your `$HOME` directory. Note tha
 
 Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can leave the Xpress path variables commented out.
 
-
 ### .hscfg
 To use the WindToolKit API you must copy the provided configuration file to your home directory:
 ```
@@ -60,7 +60,7 @@ cp .hscfg ~/.hscfg
 ```
 **TODO: is the API key in .hscfg okay to share with public?**
 
-## 4 Solver dependencies
+## 4. Solver dependencies
 The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
 - Xpress (commercial and academic licenses)
 - CBC (no license required)
@@ -70,15 +70,14 @@ The REopt API has a mixed-integer linear program (MILP) at its core, which relie
 
 The important thing to note here is that the solver you choose also impacts the Julia package that you need to install: each solver has a corresponding Julia package. For example, the Xpress solver relies on [Xpress.jl](https://github.com/JuliaOpt/Xpress.jl) to act as an interface between Julia and Xpress.
 
-## 5 Julia dependencies
-There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. [Here](https://julialang.org/downloads/) is a link to the Julia downloads page.
+## 5. Julia dependencies
+There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. Downloads are available [here](https://julialang.org/downloads/).
 
 There are also many ways to add Julia to your system `$PATH`. One way is to add it in your `~/.bash_profile`, for example:
 ```
 PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
 export PATH
 ```
-
 Once Julia is installed you will need to download the necessary packages. We currently support Cbc, SCIP and Xpress solvers, and each of them have their own julia environment. From MY-API-FOLDER with the _Python virtual environment activated_, run the following command to install all the packages to use the api with the Cbc solver:
 ```
 julia --project="./julia_envs/Cbc"
@@ -99,7 +98,7 @@ python3
 > exit()
 ```
 
-## 6 Database dependencies
+## 6. Database dependencies
 
 ### PostgreSQL
 There are a few options for installing PostgreSQL onto a Mac computer. See the [PostgreSQL download page](https://www.postgresql.org/download/macosx/) for options.
@@ -109,7 +108,7 @@ Once PostgreSQL is installed, you need to add a user and create a new database. 
 CREATE USER reopt_api WITH PASSWORD 'reopt';
 ALTER USER reopt_api CREATEDB;
 CREATE DATABASE reopt;
-GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt_api;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 \q
 ```
 
