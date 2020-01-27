@@ -69,7 +69,7 @@ A template for a `.bash_profile` has been provided for users. The `.bash_profile
 ```
 cp path/to/MY-API-FOLDER/.bash_profile ~
 ```
-whic will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
+whic will copy the provided `.bash_profile` to your `$HOME` directory. **Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`**, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api/reo/src`**.
 
