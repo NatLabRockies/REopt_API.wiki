@@ -49,7 +49,7 @@ cp path/to/MY-API-FOLDER/.bash_profile ~
 ```
 which will copy the provided `.bash_profile` to your `$HOME` directory. Note that the bash terminal must be restarted for the new environment variables to be sourced from the `~/.bash_profile` (or you can run `source ~/.bash_profile` within your current terminal session). 
 
-**You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api`**.
+**You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api/reo/src`**.
 
 Also note that environment variables for using the FICO Xpress solver are defined in the `.bash_profile`, and you must update the `XPRESS_DIR` if you do not install the Xpress solver to `/usr/local/opt/xpress`. If you are not using Xpress then you can leave the Xpress path variables commented out.
 
