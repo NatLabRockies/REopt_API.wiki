@@ -1,4 +1,3 @@
-# Docker documentation for REopt Lite API
 After cloning the API, you must set up your keys.py.
 Within the directory that you cloned the REopt API is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory.
 Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
@@ -13,7 +12,7 @@ docker-compose up
 3. Make POST's and GET's using `0.0.0.0:8000/v1/` as the root URL
 
 ## Changing Solver
-By default the solver is set to Cbc (because it does not require a license and therefore builds without any additional steps).
+By default the solver is set to **Cbc** (because it does not require a license and therefore builds without any additional steps).
 If you would like to use another solver we have set up Dockerfile's for SCIP and Xpress, but these (and other solvers) require extra steps, which are described below.
 
 ### SCIP
@@ -61,7 +60,7 @@ Xpress licensing error 9: The license file only supports host ID(s) mx0242ac1250
 Then set your `mac_address` in the docker-compose.yml file to `02:42:ac:12:50:04` and run `docker-compose up` again.
 
 
-### Interactive Commands on Container 
+### Interactive Commands on Container
 #### to check if all the containers are running as expected, run the following command:
 docker ps
 You can interactively run commands in a docker container with:
