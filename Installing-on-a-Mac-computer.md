@@ -41,6 +41,7 @@ the develop branch.
 ### keys.py
 Within MY-API-FOLDER is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory. Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
 
+If you wish to use the wind turbine modeling capability, you will also need to replace `DEMO_KEY` in the `.hscfg` file with your NREL Developer API key (see below).
 
 ### .bash_profile
 A template for a `.bash_profile` has been provided for users. The `.bash_profile` sets environment variables that the REopt API relies on. If you have not already defined your own `.bash_profile` then you can simply:
@@ -58,7 +59,7 @@ To use the WindToolKit API you must copy the provided configuration file to your
 ```
 cp .hscfg ~/.hscfg
 ```
-**TODO: is the API key in .hscfg okay to share with public?**
+and replace `DEMO_KEY` with your NREL Developer API key.
 
 ## 4. Solver dependencies
 The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
