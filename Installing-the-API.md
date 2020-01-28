@@ -1,4 +1,4 @@
-The REopt Lite API can be served locally for development via a [Docker container](https://github.com/NREL/reopt_api/blob/develop/docker-readme.md) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine.)
+The REopt Lite API can be served locally for development via a [Docker container](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Docker-container) or built piece-by-piece using the instructions below. Note that the Celery task manager package is not Windows compatible and thus these instructions only apply for Linux or Mac operating systems. (Windows users can use a Linux virtual machine.)
 
 There are separate instructions for [Mac](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Mac-computer) and [Linux](https://github.com/NREL/reopt_api/wiki/Installing-in-Ubuntu-18.04-(and-Windows-via-VirtualBox)) developers. At high level the steps are:
 1. Install and configure Python 3.6 with shared libraries enabled (for compatibility with PyJulia)
