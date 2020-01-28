@@ -130,6 +130,7 @@ ALTER USER reopt CREATEDB;
 CREATE DATABASE reopt;
 GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 \q
+exit
 ```
 Now that the REopt API database is set up, we can migrate all the tables using Django's manage.py function. From MY-API-FOLDER with the virtual environment activated:
 ```
