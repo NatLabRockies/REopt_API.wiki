@@ -13,7 +13,7 @@ docker-compose up
 
 ## Changing Solver
 By default the solver is set to **Cbc** (because it does not require a license and therefore builds without any additional steps).
-If you would like to use another solver we have set up Dockerfile's for SCIP and Xpress, but these (and other solvers) require extra steps, which are described below.
+If you would like to use another solver we have set up Dockerfiles for SCIP and Xpress, but these (and other solvers) require extra steps, which are described below.
 
 ### SCIP
 To use [SCIP](https://scip.zib.de/) you will need to download SCIPOptSuite-6.0.2-Linux.deb (or another version if you wish, but you will have to modify the Dockerfile.scip).
