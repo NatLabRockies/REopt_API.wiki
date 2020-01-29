@@ -34,6 +34,7 @@ Note: The Dockerfile.scip starts from the Ubuntu 18.04 image instead of the
 Python3 image because SCIP is not compatible with Jessie Debian 8 (which is the
 OS for the Python3 image).
 
+
 ### Xpress
 
 Similar to changing to the SCIP solver, under the `celery` service, change the
@@ -48,20 +49,14 @@ the project "solver" directory:
 
 ### Xpress license
 
-There is an extra step to get your Xpress license: - After running
-`docker-compose up` you need to `docker exec -it celery bash` in order to run
-the Xpress Host ID tool. - Once you are logged into a bash terminal within the
-celery container (via `docker exec -it celery bash`), change your directory via
-```
-cd /opt/xpressmp/bin/
-```
-- Then
-```
-./xphostid
-```
-- Copy the output of the Xpress Host ID tool and send to your Xpress license
-    manager or user the online Xpress tool to get your `xpauth.xpr` file
-- Finally, place your `xpauth.xpr` file in the `solver` directory and rebuild
+There is an extra step to get your Xpress license: 
+1. After running `docker-compose up`,
+2. you need to `docker exec -it celery bash` in order to run the Xpress Host ID tool.
+3. Change your directory in the `celery` container with `cd /opt/xpressmp/bin/`
+4. Then `./xphostid`
+5. Copy the output of the Xpress Host ID tool and send it to your Xpress license manager or use the online Xpress tool to get your `xpauth.xpr` file.
+6. `exit` the bash terminal in the `celery container.
+7. Finally, place your `xpauth.xpr` file in the `solver` directory and rebuild with `docker-compose up --build`
 
 NOTE: You may have issues with your Xpress license being associated with a
 particular MAC address. The license should be tied to the MAC address of the
