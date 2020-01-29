@@ -6,7 +6,7 @@ Welcome to the REopt Lite API Wiki!
     API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API)
 2.  [How to install the
     API](https://github.com/NREL/reopt_api/wiki/Installing-the-API)
-    -   [With a Docker Container](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Docker-container)
+    -   [In a Docker Container](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Docker-container)
     -   [For Mac
         users](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Mac-computer)
     -   [For Windows and Linux
