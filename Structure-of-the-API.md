@@ -6,7 +6,7 @@ served using the [Django 2.2 framework](https://docs.djangoproject.com/en/2.2/),
 with a [PostgreSQL database
 backend](https://www.postgresql.org/docs/9.6/index.html). Task management is
 achieved with [Celery 4.3](https://docs.celeryproject.org/en/v4.3.0/), which
-uses [Redis](https://redis.io/) as a message broker. The figure below shows a
+uses [Redis](https://redis.io/) as a message broker. The figure below shows
 how each of these pieces interact.
 
 \[\[images/reopt\_api\_structure.png\]\]
@@ -23,13 +23,16 @@ Workflow for REopt Lite jobs
 The REopt Lite API has many endpoints. The endpoint for optimizing an energy
 system is described here.
 
-The steps behind an optimization are: 1. A POST is made at `<host-url>/v1/job`
-(for a description of all input parameters GET `<host-url>/v1/help`) 2.
-`reo/api.py` validates the POST, sets up the four celery tasks, and returns a
-`run_uuid` 3. `reo/scenario.py` sets up all the inputs for the two optimization
-tasks 4. Two `reo/src/run_jump_model.py` tasks are run in parallel, one for the
-business-as-usual costs, and one for the minimum life cycle cost system 5.
-`reo/process_results.py` processes the outputs from the two REopt tasks and
+The steps behind an optimization are: 
+1. A POST is made at `<host-url>/v1/job`
+(for a description of all input parameters GET `<host-url>/v1/help`) 
+2. `reo/api.py` validates the POST, sets up the four celery tasks, and returns a
+`run_uuid` 
+3. `reo/scenario.py` sets up all the inputs for the two optimization
+tasks 
+4. Two `reo/src/run_jump_model.py` tasks are run in parallel, one for the
+business-as-usual costs, and one for the minimum life cycle cost system 
+5. `reo/process_results.py` processes the outputs from the two REopt tasks and
 saves them to database.
 
 Other API endpoints
