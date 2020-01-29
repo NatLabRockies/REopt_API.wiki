@@ -120,7 +120,7 @@ If you would like to use SCIP or Xpress, just change the project path to the cor
 
 Now that Julia and PyCall are installed, we can connect the Python and Julia executables using the `julia` package in Python. This next step must be executed with your Python virtual environment activated so that the correct Python executable gets linked to julia:
 ```
-python3
+python4
 > import julia
 > julia.install()
 > exit()
