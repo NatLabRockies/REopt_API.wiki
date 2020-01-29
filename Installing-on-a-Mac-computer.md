@@ -87,11 +87,9 @@ Once Julia is installed you will need to download the necessary packages. We cur
 If you would like to use SCIP or Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_envs/Xpress"`) and run the other commands in order.
 
 > If you are using a solver other than Cbc you will also need to change the `SOLVER` environment variable to `xpress` or `scip` using the following command
-
 >```bash
 >export SOLVER=xpress
 >```
-
 > you will likely want to change the line `export SOLVER=Cbc` to the solver you intend to use in the .bash\_profile you are using.
 
 > If would like use an unsupported solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the julia package for your solver. You can also open an issue and we can work with you to get your desired solver working.
