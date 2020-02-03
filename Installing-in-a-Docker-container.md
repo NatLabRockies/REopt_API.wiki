@@ -26,17 +26,20 @@ and change the `environment` variable for `SOLVER` within the `celery` and `reop
 Note: The Dockerfile.scip starts from the Ubuntu 18.04 image instead of the Python3 image because SCIP is not compatible for Jessie Debian 8 (which is the OS for the Python3 image).
 
 ### Xpress
-Similar to changing to the SCIP solver, under the `celery` service, change the `dockerfile` setting to `Dockerfile.xpress`
-and change the `environment` variable for `SOLVER` within the `celery` and `reopt` services to `xpress`.
-
-Next, obtain the install files from FICO Xpress and put the following files into the project "solver" directory:
+First, obtain the install files from FICO Xpress and put the following files into the project "solver" directory:
 - install.sh
 - xp8.0.4_linux_x86_64.tar.gz
 - xpauth.xpr (see "Xpress license" section below)
 
+By default `docker-compose up` will use a file called `docker-compose.yml`. We have created another yml file for using xpress, which can be specified by running:
+```
+docker-compose -f docker-compose.xpress.yml up
+```
+
+
 ### Xpress license
 There is an extra step to get your Xpress license:
-- After running `docker-compose up` you need to `docker exec -it celery bash` in order to run the Xpress Host ID tool.
+- After running `docker-compose -f docker-compose.xpress.yml up` you need to `docker exec -it celery bash` in order to run the Xpress Host ID tool.
 - Once you are logged into a bash terminal within the celery container (via `docker exec -it celery bash`), change your directory via
 ```
 cd /opt/xpressmp/bin/
@@ -45,24 +48,28 @@ cd /opt/xpressmp/bin/
 ```
 ./xphostid
 ```
-- Copy the output of the Xpress Host ID tool and send to your Xpress license manager or user the online Xpress tool to get your `xpauth.xpr` file
+- Copy the output of the Xpress Host ID tool and send to your Xpress license manager or use the online Xpress tool to get your `xpauth.xpr` file
 - Finally, place your `xpauth.xpr` file in the `solver` directory and rebuild
 
-NOTE: You may have issues with your Xpress license being associated with a particular MAC address. The license should be tied to the MAC address of the `celery` service image.
-You can set the MAC address of the `celery` service in the docker-compose.yml file by adding the option:
+NOTE: The license should be tied to the MAC address of the `celery` service image.
+You can set the MAC address of the `celery` service in the docker-compose.yml file by changing the option:
 ```
 mac_address: <image-mac-adress>
 ```
+in the docker-compose.xpress.yml file.
+
 You can check your MAC address by logging into the celery service with `docker exec -it celery /bin/bash` and then execute `mosel` to see something like:
 ```
 Xpress licensing error 9: The license file only supports host ID(s) mx0242ac125004.
 ```
-Then set your `mac_address` in the docker-compose.yml file to `02:42:ac:12:50:04` and run `docker-compose up` again.
+Then set your `mac_address` in the docker-compose.yml file to `02:42:ac:12:50:04` and run `docker-compose -f docker-compose.xpress.yml up` again.
 
 
 ### Interactive Commands on Container
 #### to check if all the containers are running as expected, run the following command:
+```
 docker ps
+```
 You can interactively run commands in a docker container with:
 
 ```
