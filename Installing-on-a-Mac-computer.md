@@ -115,7 +115,7 @@ Once PostgreSQL is installed, you need to add a user and create a new database. 
 CREATE USER reopt_api WITH PASSWORD 'reopt';
 ALTER USER reopt_api CREATEDB;
 CREATE DATABASE reopt;
-GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt_api;
 \q
 ```
 
