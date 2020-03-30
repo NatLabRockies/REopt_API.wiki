@@ -82,5 +82,8 @@ For instructions on running tests when logged into the `celery` container see [T
 
 ### FAQ
 
-#### address already in use
+#### Out-of-memory issues
+If you installed docker-compose via Docker Desktop the default memory limits for the `celery` container maybe too low (2GB for Mac for example). The optimization process can take more than 3 GB of memory, which will lead to a container killing the process. Therefore, we recommend increasing the Docker memory limit to at least 4 GB.
+
+#### Address already in use
 If you are already running PostgreSQL or Redis when you start the docker containers then you may get a conflict with the ports that PostgreSQL and Redis use. To fix this you can either shut down your PostgreSQL and/or Redis servers or change the port numbers in the docker-compose.yml file. For more on ports see the [Docker documentation](https://docs.docker.com/).
