@@ -9,7 +9,11 @@ Once you have your keys.py set up:
 ```
 docker-compose up
 ```
-3. Make POST's and GET's using `0.0.0.0:8000/v1/` as the root URL
+3. Make POST's and GET's using `0.0.0.0:8000/v1/` as the root URL.
+
+Example POST (include json with Scenario input data in the Body): 0.0.0.0:8000/v1/job/?format=json&api_key=[copy your API key here]
+
+Example GET: 0.0.0.0:8000/v1/job/[copy `run_uuid` from POST response here]/results/?api_key=[copy your API key here]
 
 ## Changing Solver
 By default the solver is set to **Cbc** (because it does not require a license and therefore builds without any additional steps).
