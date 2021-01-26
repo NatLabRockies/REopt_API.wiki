@@ -131,13 +131,16 @@ With PostgreSQL installed in the prior steps, one can log into it and set up the
 ```
 sudo su - postgres
 psql postgres
-CREATE USER reopt_api WITH PASSWORD 'reopt';
-ALTER USER reopt_api CREATEDB;
+CREATE USER reopt WITH PASSWORD 'reopt';
+ALTER USER reopt CREATEDB;
 CREATE DATABASE reopt;
-GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt_api;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
 \q
 exit
 ```
+
+### Make sure that you have `APP_ENV` set to `local` such that the appropriate setting are loaded from `reopt_api/dev_settings.py` for the database!
+
 Now that the REopt API database is set up, we can migrate all the tables using Django's manage.py function. From MY-API-FOLDER with the virtual environment activated:
 ```
 python3 manage.py migrate
