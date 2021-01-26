@@ -36,6 +36,12 @@ the develop branch.
 
 (Note that you can deactivate the virtual environment with the `deactivate` command - but don't do that now!)
 
+### Known issues
+There is a problem with `geopandas` on MacOS Big Sur, where you might see `OSError: Could not find lib c or load nay of its variants []`. One fix is:
+```
+pip install --upgrade --force-reinstall shapely
+```
+
 ## 3. Setting up user defined parameters
 
 ### keys.py
