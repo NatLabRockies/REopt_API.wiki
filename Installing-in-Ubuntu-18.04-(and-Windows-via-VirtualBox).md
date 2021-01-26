@@ -131,10 +131,10 @@ With PostgreSQL installed in the prior steps, one can log into it and set up the
 ```
 sudo su - postgres
 psql postgres
-CREATE USER reopt WITH PASSWORD 'reopt';
-ALTER USER reopt CREATEDB;
+CREATE USER reopt_api WITH PASSWORD 'reopt';
+ALTER USER reopt_api CREATEDB;
 CREATE DATABASE reopt;
-GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt_api;
 \q
 exit
 ```
