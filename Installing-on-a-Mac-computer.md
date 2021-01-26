@@ -118,10 +118,10 @@ There are a few options for installing PostgreSQL onto a Mac computer. See the [
 
 Once PostgreSQL is installed, you need to add a user and create a new database. The following are the commands for doing so via the command line in `psql` as user `postgres` (assuming you have fresh PostgreSQL installation):
 ```
-CREATE USER reopt WITH PASSWORD 'reopt';
-ALTER USER reopt CREATEDB;
+CREATE USER reopt_api WITH PASSWORD 'reopt';
+ALTER USER reopt_api CREATEDB;
 CREATE DATABASE reopt;
-GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt;
+GRANT ALL PRIVILEGES ON DATABASE reopt TO reopt_api;
 \q
 ```
 
