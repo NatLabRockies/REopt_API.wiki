@@ -1,16 +1,16 @@
 After cloning the API, you must set up your keys.py. **Please pull the latest code if you did not just clone the repository.**
-Within the directory that you cloned the REopt API is a file called `keys.py.template`. First, copy `keys.py.template` to `keys.py` (in the same directory).
+Within the directory that you cloned the REopt API is a file called `keys.py.template`. First, make a copy of the `keys.py.template` file and rename it `keys.py` (in the same directory).
 Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
 
 
 Once you have your keys.py set up:
-1. Install docker-compose
+1. Install docker (https://www.docker.com/get-started)
 2. This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
 ```
 docker-compose -f docker-compose.cbc.yml up
 ```
-Internal NREL developers can use `docker-compose up` without specifying the `Cbc` file. Detailed instructions to come...
-3. Make POST's and GET's using `0.0.0.0:8000/v1/` as the root URL.
+Internal NREL developers can use `docker compose up` without specifying the `Cbc` file. Detailed instructions to come...
+3. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` which is required for some API-request programs) as the root URL.
 
 Example POST (include json with Scenario input data in the Body): 0.0.0.0:8000/v1/job/?format=json&api_key=[copy your API key here]
 
