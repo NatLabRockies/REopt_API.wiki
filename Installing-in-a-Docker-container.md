@@ -4,13 +4,16 @@ Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and rep
 
 
 Once you have your keys.py set up:
-1. Install docker (https://www.docker.com/get-started)
-2. This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
+1. Install docker (https://www.docker.com/get-started) and create an account so that you are able to pull images from docker hub.
+2. Build the docker images (if new/changed) and run containers. This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
 ```
-docker-compose -f docker-compose.cbc.yml up
+docker compose -f docker-compose.cbc.yml up
 ```
-Internal NREL developers can use `docker compose up` without specifying the `Cbc` file. Detailed instructions to come...
-3. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` which is required for some API-request programs) as the root URL.
+If you get an error related to "login", type `docker login` and it should authenticate (unless you don't have a docker account in which case you need to create one)
+
+Internal NREL developers can use `docker compose up` without specifying the `Cbc` file. Detailed instructions [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
+
+3. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` for Windows users) as the root URL.
 
 Example POST (include json with Scenario input data in the Body): 0.0.0.0:8000/v1/job/?format=json&api_key=[copy your API key here]
 
