@@ -5,11 +5,11 @@ Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and rep
 
 Once you have your keys.py set up:
 1. Install docker (https://www.docker.com/get-started) and create an account so that you are able to pull images from docker hub.
-2. Build the docker images (if new/changed) and run containers. This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
+2. Build the docker images (first time or if changed). This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
 ```
-docker compose -f docker-compose.cbc.yml up
+docker compose -f docker-compose.cbc.yml build
 ```
-If you get an error related to "login", type `docker login` and it should authenticate (unless you don't have a docker account in which case you need to create one)
+This may take some time to build (~10 minutes), and when it finishes you should see all the containers running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of running containers). If not, see docker image build troubleshooting.
 
 Internal NREL developers can use `docker compose up` without specifying the `Cbc` file. Detailed instructions [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
 
