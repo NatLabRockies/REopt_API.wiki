@@ -5,15 +5,21 @@ Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and rep
 
 Once you have your keys.py set up:
 1. Install docker (https://www.docker.com/get-started) and create an account so that you are able to pull images from docker hub.
-2. Build the docker images (first time or if changed). This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
+2. Build the docker images (only required the first time or if images changed since the last build - good practice to build if you've recently pulled the latest code). This step depends on what solver you plan on using. For external users without a commercial solver license `Cbc` is a free option (however, Cbc is relatively slow at solving mixed integer problems compared to commercial solvers). To use `Cbc`, from the top directory:
 ```
 docker compose -f docker-compose.cbc.yml build
 ```
-This may take some time to build (~10 minutes), and when it finishes you should see all the containers running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of running containers). If not, see docker image build troubleshooting.
+This will take some time to build (~10 minutes), and when it finishes you should see four images listed when you type `docker images` into a terminal or view the images in the Docker Desktop app. If not, see docker image build troubleshooting.
 
-Internal NREL developers can use `docker compose up` without specifying the `Cbc` file. Detailed instructions [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
+Internal NREL developers can use `docker compose build` without specifying the `Cbc` file. Detailed instructions [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
 
-3. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` for Windows users) as the root URL.
+3. Start the containers (anytime the containers are stopped or removed, or your computer sleeps/hibernates/restarts)
+```
+docker compose -f docker-compose.cbc.yml up
+```
+This should be pretty quick, but you have to wait for the containers running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of five running containers)
+
+4. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` for Windows users) as the root URL.
 
 Example POST (include json with Scenario input data in the Body): 0.0.0.0:8000/v1/job/?format=json&api_key=[copy your API key here]
 
@@ -32,6 +38,13 @@ docker exec -it <container-name> /bin/bash
 where container names can be found via `docker ps`. For more see the [Docker documentation](https://docs.docker.com/).
 
 For instructions on running tests when logged into the `celery` container see [Testing the REopt API](https://github.com/NREL/reopt_api/wiki/Testing-the-REopt-API).
+
+5. Stop/Remove the containers. Docker containers are meant to be ephemeral, only persisting for the required development and testing. When you are finished with them, it is good practice to stop and remove them. The command below stops and removes containers, and removes the database which is stored in a docker volume (-v).
+``` 
+docker compose -f docker-compose.cbc.yml down -v
+```
+
+The next time you want to run the app, start at step 2 (`build`) if the images have changes or were removed or step 3 (`up`) if not.
 
 
 ### FAQ
