@@ -6,3 +6,5 @@ After performing step 2 of the Docker setup for Xpress (`docker compose build`),
 ```
 docker run --entrypoint /bin/sh --name reopt_lite_api_licenseserver -itd reopt_lite_api_licenseserver
 ```
+
+**In-progress (not finished!)...**
