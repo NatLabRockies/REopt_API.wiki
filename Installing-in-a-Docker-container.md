@@ -17,7 +17,7 @@ Internal NREL developers can use `docker compose build` without specifying the `
 ```
 docker compose -f docker-compose.cbc.yml up
 ```
-This should be pretty quick, but you have to wait for the containers running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of five running containers)
+This should be pretty quick, but you have to wait for the containers running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of five running containers). Internal NREL developers can use `docker compose up` without specifying the Cbc file.
 
 4. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` for Windows users) as the root URL.
 
