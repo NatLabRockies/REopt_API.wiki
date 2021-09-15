@@ -9,9 +9,9 @@ Once you have your keys.py set up:
 ```
 docker compose -f docker-compose.cbc.yml build
 ```
-This will take some time to build (~10 minutes), and when it finishes you should see four images listed when you type `docker images` into a terminal or view the images in the Docker Desktop app. If not, see docker image build troubleshooting.
+This will take some time to build (~10 minutes), and when it finishes you should see four images listed when you type `docker images` into a terminal or view the images in the Docker Desktop app.
 
-Internal NREL developers or developers who have a commercial Xpress license who first follow these instructions can use:
+Internal NREL developers or developers who have a commercial Xpress license who first follow [these instructions](https://github.com/NREL/REopt_Lite_API/wiki/External-%28non-NREL%29-Setup-for-Xpress-Solver-in-Docker/_edit) can use:
 ```
 docker compose build
 ```
