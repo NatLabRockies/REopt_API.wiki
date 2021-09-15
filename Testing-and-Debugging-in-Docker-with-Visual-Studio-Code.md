@@ -29,24 +29,16 @@ If it doesn’t already exist, create a launch.json... can try “Run>>Open Conf
 Add the text below to your launch.json, but replace the text in red with whatever test you want to run (also make the name whatever you want.) 
 ```
        { 
-
             "name": "Python: manage.py test", 
-
             "type": "python", 
-
             "request": "launch", 
-
             "program": "${workspaceFolder}/manage.py", 
-
             "console": "integratedTerminal", 
-
             "args": [ 
-
                 "test", 
-
                 "reo.tests.test_name", 
-
             ] 
+       }
 ```
 
 Now you can set breakpoints wherever in the code, and use the Python extension to “run” (which runs in debug mode and will stop at your breakpoints – see picture below). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension feature. 
