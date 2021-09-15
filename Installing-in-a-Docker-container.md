@@ -11,7 +11,7 @@ docker compose -f docker-compose.cbc.yml build
 ```
 This will take some time to build (~10 minutes), and when it finishes you should see four images listed when you type `docker images` into a terminal or view the images in the Docker Desktop app.
 
-Internal NREL developers who first follow [these instructions on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file) or developers who have a commercial Xpress license who first follow [these instructions](https://github.com/NREL/REopt_Lite_API/wiki/External-%28non-NREL%29-Setup-for-Xpress-Solver-in-Docker) can use:
+Internal NREL developers should first follow [these instructions on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file) and right before doing the command below should temporarily get off the VPN. This is also for developers who have a commercial Xpress license who first follow [these instructions](https://github.com/NREL/REopt_Lite_API/wiki/External-%28non-NREL%29-Setup-for-Xpress-Solver-in-Docker):
 ```
 docker compose build
 ```
