@@ -1,0 +1,56 @@
+Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. VSCode also has a nice Docker and Git extension to interface with both of those tools.
+
+### Running tests inside of the “celery” container for debugging in VSCode 
+
+We are going to use VSCode’s “Remote – Containers” extension to open up VSCode from “within the container” and then run a test (e.g. python manage.py test reo.tests.test_xyx) using the Python extension to allow for nice debugging features like setting breakpoints dynamically during tests, interfacing with local variables, and stepping through the code. 
+
+Navigate to the “Remote – Containers” extension, and click on the folder icon to the right of the celery container which opens up a new VSCode window in “attach mode” (attaches to the container). 
+
+ 
+
+ 
+
+The picture below shows what the VSCode window looks like when it opens within the celery container. The first time you open up the celery container, you’ll have to: 
+
+Open up the folder which contains the repository code within the celery container 
+
+Directory: /opt/reopt 
+
+FYI the repo code is “mounted” from your local machine to this container’s folder, and any changes made here will also be made on your local machine) 
+
+Install the Python extension in your container 
+
+Add the Python 3.6.6 environment as your Python interpreter (from /usr/local/bin/python)  
+
+If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python 3.6.6 should be an option 
+
+Set up launch.json file  
+
+If it doesn’t already exist, create a launch.json... can try “Run>>Open Configurations...”, or “Run>>Add Configuration...”. Dylan said he may have done something like “Run and Debug Setup”. For me (Kathleen) none of those worked but I think I just hit “Run>>Start Debugging” and that seemed to create this? 
+
+Add the text below to your launch.json, but replace the text in red with whatever test you want to run (also make the name whatever you want.) 
+```
+       { 
+
+            "name": "Python: manage.py test", 
+
+            "type": "python", 
+
+            "request": "launch", 
+
+            "program": "${workspaceFolder}/manage.py", 
+
+            "console": "integratedTerminal", 
+
+            "args": [ 
+
+                "test", 
+
+                "reo.tests.test_name", 
+
+            ] 
+```
+
+Now you can set breakpoints wherever in the code, and use the Python extension to “run” (which runs in debug mode and will stop at your breakpoints – see picture below). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension feature. 
+
+ 
