@@ -1,8 +1,8 @@
 Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. VSCode also has a nice Docker and Git extension to interface with both of those tools.
 
-### Running tests inside of the “celery” container for debugging in VSCode 
+### Running tests inside of the "django" container for debugging in VSCode 
 
-We are going to use VSCode’s “Remote – Containers” extension to open up VSCode from “within the container” and then run a test (e.g. python manage.py test reo.tests.test_xyx) using the Python extension to allow for nice debugging features like setting breakpoints dynamically during tests, interfacing with local variables, and stepping through the code. 
+We are going to use VSCode’s “Remote – Containers” extension to open up VSCode from “within the container” and then run a test (`python manage.py test reo.tests.test_xyx`) using the Python extension to allow for nice debugging features like setting breakpoints dynamically during the test runtime, interfacing with local variables, and stepping through the code. 
 
 Navigate to the “Remote – Containers” extension, and click on the folder icon to the right of the celery container which opens up a new VSCode window in “attach mode” (attaches to the container). 
 
