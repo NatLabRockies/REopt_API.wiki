@@ -11,17 +11,23 @@ docker compose -f docker-compose.cbc.yml build
 ```
 This will take some time to build (~10 minutes), and when it finishes you should see four images listed when you type `docker images` into a terminal or view the images in the Docker Desktop app.
 
-Internal NREL developers or developers who have a commercial Xpress license who first follow [these instructions](https://github.com/NREL/REopt_Lite_API/wiki/External-%28non-NREL%29-Setup-for-Xpress-Solver-in-Docker/_edit) can use:
+Internal NREL developers who first follow [these instructions on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file) or developers who have a commercial Xpress license who first follow [these instructions](https://github.com/NREL/REopt_Lite_API/wiki/External-%28non-NREL%29-Setup-for-Xpress-Solver-in-Docker) can use:
 ```
 docker compose build
 ```
-without specifying the `Cbc` file. Detailed instructions for NREL employees [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
+without specifying the `Cbc` file.
 
 3. Start the containers (anytime the containers are stopped or removed, or your computer sleeps/hibernates/restarts):
 ```
 docker compose -f docker-compose.cbc.yml up
 ```
-This should be pretty quick, but you have to wait for the containers running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of five running containers). Internal NREL developers can use `docker compose up` without specifying the Cbc file.
+This should be pretty quick, but you have to wait for the containers to start running (Check Docker Desktop, another Docker UI, or type `docker ps` into another terminal to see a list of five running containers).
+
+Internal NREL developers or developers who have [setup with Xpress](https://github.com/NREL/REopt_Lite_API/wiki/External-%28non-NREL%29-Setup-for-Xpress-Solver-in-Docker) can use:
+```
+docker compose up
+```
+without specifying the Cbc file.
 
 4. Make POST's and GET's using `0.0.0.0:8000/v1/` (or replace `0.0.0.0` with `localhost` for Windows users) as the root URL.
 
