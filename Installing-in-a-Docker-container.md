@@ -11,9 +11,13 @@ docker compose -f docker-compose.cbc.yml build
 ```
 This will take some time to build (~10 minutes), and when it finishes you should see four images listed when you type `docker images` into a terminal or view the images in the Docker Desktop app. If not, see docker image build troubleshooting.
 
-Internal NREL developers can use `docker compose build` without specifying the `Cbc` file. Detailed instructions [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
+Internal NREL developers or developers who have a commercial Xpress license who first follow these instructions can use:
+```
+docker compose build
+```
+without specifying the `Cbc` file. Detailed instructions for NREL employees [on NREL's private GitHub server](https://github.nrel.gov/REopt/API_scripts/wiki#to-decrypt-the-xpress-license-file).
 
-3. Start the containers (anytime the containers are stopped or removed, or your computer sleeps/hibernates/restarts)
+3. Start the containers (anytime the containers are stopped or removed, or your computer sleeps/hibernates/restarts):
 ```
 docker compose -f docker-compose.cbc.yml up
 ```
