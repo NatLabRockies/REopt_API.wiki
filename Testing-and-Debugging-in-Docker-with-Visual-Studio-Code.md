@@ -6,9 +6,7 @@ We are going to use VSCode’s “Remote – Containers” extension to open up 
 
 Navigate to the “Remote – Containers” extension, and click on the folder icon to the right of the celery container which opens up a new VSCode window in “attach mode” (attaches to the container). 
 
- 
-
- 
+![Figure 1 - Select the container to remote into in the Remote-Containers extension](images/Remote-Containers.PNG)
 
 The picture below shows what the VSCode window looks like when it opens within the celery container. The first time you open up the celery container, you’ll have to: 
 
