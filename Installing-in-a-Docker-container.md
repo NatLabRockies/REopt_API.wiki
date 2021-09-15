@@ -26,7 +26,7 @@ Example POST (include json with Scenario input data in the Body): 0.0.0.0:8000/v
 Example GET: 0.0.0.0:8000/v1/job/[copy `run_uuid` from POST response here]/results/?api_key=[copy your API key here]
 
 ### Interactive Commands on Container
-#### to check if all the containers are running as expected, run the following command:
+To check if all the containers are running as expected, run the following command:
 ```
 docker ps
 ```
