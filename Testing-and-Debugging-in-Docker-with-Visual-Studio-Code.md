@@ -8,7 +8,7 @@ Navigate to the “Remote – Containers” extension, and you should see a list
 
 ![Figure 1 - Select the container to remote into in the Remote-Containers extension](images/Remote-Containers.PNG)
 
-The picture below shows what the VSCode window looks like when it opens within the container. The first time you open up the container, you’ll have to open up the folder within the linux-based container which contains the repository code (the whole repo was copied into the container file system); this is in the `/opt/reopt` directory.
+The picture below shows what the VSCode window looks like when it opens within the container after you do the initial setup described next. The first time you open up the container, you’ll have to open up the folder within the linux-based container which contains the repository code (the whole repo was copied into the container file system); this is in the `/opt/reopt` directory.
 
 ![Figure 2 - VSCode attached to django container](images/VSCode_Attached_Container.PNG)
 
