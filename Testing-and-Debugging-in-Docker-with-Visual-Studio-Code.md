@@ -10,7 +10,7 @@ Navigate to the “Remote – Containers” extension, and you should see a list
 
 The picture below shows what the VSCode window looks like when it opens within the container. The first time you open up the container, you’ll have to open up the folder within the linux-based container which contains the repository code (the whole repo was copied into the container file system); this is in the `/opt/reopt` directory.
 
-![Figure 2 - VSCode attached to django container](images/VSCode Attached to Django Container.PNG) 
+![Figure 2 - VSCode attached to django container](images/VSCode Attached to Django Container.PNG)
 
 After you've opened the folder the first time, VSCode will store the location of this folder and it will install the same extensions as you do the first time so that it is "ready to go" for subsequent times you attach to the container.
 
