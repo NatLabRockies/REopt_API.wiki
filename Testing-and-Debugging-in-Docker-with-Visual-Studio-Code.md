@@ -1,10 +1,10 @@
-Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. See [detailed documentation of Remote - Containers](https://code.visualstudio.com/docs/remote/containers) for setup instructions. VSCode also has a nice Docker and Git extension to interface with both of those tools, so it can really be a complete IDE for the REopt API development.
+Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. See [detailed documentation of Remote - Containers](https://code.visualstudio.com/docs/remote/containers) for setup instructions. VSCode also has a nice Docker and Git extension to interface with both of those tools, so it can really be a complete IDE for API development.
 
 ### Running tests inside of the "django" container for debugging in VSCode 
 
 We are going to use VSCode’s “Remote – Containers” extension to open up VSCode from “within the container” and then run a test (`python manage.py test reo.tests.test_xyx`) using the Python extension to allow for nice debugging features like setting breakpoints dynamically during the test runtime, interfacing with local variables, and stepping through the code. 
 
-Navigate to the “Remote – Containers” extension, and click on the folder icon to the right of the django container (`reopt_lite_api_django_1`) which opens up a VSCode window in “attach mode” (attaches to the container). 
+Navigate to the “Remote – Containers” extension, and click on the "attach to container" icon the first time you do this. folder icon to the right of the django container (`reopt_lite_api_django_1`) which opens up a VSCode window in “attach mode” (attaches to the container). 
 
 ![Figure 1 - Select the container to remote into in the Remote-Containers extension](images/Remote-Containers.PNG)
 
