@@ -11,9 +11,28 @@ For Xpress solver:
 docker compose down -v
 ```
 
-### Delete all docker images and build cache
+### Delete all docker images and build cache (**WARNING**: this will remove any images even if not associated with the REopt API)
 ```
 docker system prune -a
+```
+### Remove selected images to avoid wiping non-REopt API images
+
+First get a list of the images
+```
+docker images
+```
+Then do this for each of the REopt API images:
+```
+docker image rm [image_name]
+```
+
+### Check that everything is wiped
+```
+docker system df
+```
+You should see zeros across the board (unless you only removed selected images). There may be a dangling volume still, in which case you can:
+```
+docker volume prune
 ```
 
 ### Start the build process from [Docker setup](https://github.com/NREL/REopt_Lite_API/wiki/Installing-in-a-Docker-container)
