@@ -42,6 +42,6 @@ Make your launch.json file look like this, but replace `test_your_file` with wha
 }
 ```
 
-Now you can set breakpoints wherever in the code, and use the Python extension to “run” (which runs in debug mode and will stop at your breakpoints – see picture below). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension feature. 
+Now you can set breakpoints wherever in the code, and use the Python extension to “run and debug” (which runs in debug mode and will stop at your breakpoints). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension tool bar. 
 
  
