@@ -1,0 +1,79 @@
+# Structural Changes from v1 to v2 for handling optimization jobs
+From the user's perspective the transition from v1 to v2 is manifested in the nested inputs and outputs getting "flattened", as well as some name clarifications and reorganizing of a few inputs (see [the analysis wiki](https://github.com/NREL/REopt-API-Analysis/wiki/v2-job-input-and-output-changes) for more).
+
+For developers of the API there are more significant changes that will hopefully make development easier.
+
+## Django Models and Input Validation
+In v1 we stored all of the inputs and outputs for any high level model, such as the `ElectricTariff`, in one table (which translates to one Django `Model`). In v2 the inputs and outputs are split into two separate models, eg. `ElectricTariffInputs` and `ElectricTariffOutputs`. This division greatly simplifies creating the API response as well as saving and updating the data models.
+
+### `InputValidator.clean_fields()`
+In v1 of the API the `nested_inputs_definitions` is used as a source of data types, limits, defaults, and descriptions, which is used in `ValidateNestedInput` to validate user's POSTs. In v2 we take advantage of Django's built-in data validation to accomplish most of what `ValidateNestedInput` does. Using Django's built in methods we can:
+1. validate field types
+2. validate field min/max values
+3. limit fields to certain values
+4. provide `help_text` for each field
+5. set defaults
+
+For example, the `time_steps_per_hour` field in v2 looks like:
+```python
+time_steps_per_hour = models.IntegerField(
+    default=TIME_STEP_CHOICES.ONE,
+    choices=TIME_STEP_CHOICES.choices,
+    help_text="The number of time steps per hour in the REopt model."
+)
+```
+where `TIME_STEP_CHOICES` is defined as:
+```python
+class TIME_STEP_CHOICES(models.IntegerChoices):
+    ONE = 1
+    TWO = 2
+    FOUR = 4
+```
+And for an example of a min/max validation:
+```python
+timeout_seconds = models.IntegerField(
+    default=420,
+    validators=[
+        MinValueValidator(1),
+        MaxValueValidator(420)
+    ],
+    help_text="The number of seconds allowed before the optimization times out."
+)
+```
+After instantiating a Django model with a user's input values calling the `Model.clean_fields()` method will check data types, min/max values, choices, and set defaults. Calling the `Model.clean_fields` method is done in the new `InputValidator` (in _job/validators.py_) for every input model.
+
+### `InputValidator.clean()`
+The Django `Model` also has a `clean` method that by default is empty. In v2 we "over-ride" this method to perform custom validation as needed. For example, the `ElecricLoadInputs` class has a `clean` method defined as follows:
+```python
+    def clean(self):
+        error_messages = []
+
+        # possible sets for defining load profile
+        if not at_least_one_set(self.dict, self.possible_sets):
+            error_messages.append((
+                "Must provide at valid at least one set of valid inputs from {}.".format(self.possible_sets)
+            ))
+
+        if error_messages:
+            raise ValidationError(' & '.join(error_messages))
+```
+where:
+```python
+possible_sets = [
+    ["loads_kw"],
+    ["doe_reference_name", "monthly_totals_kwh"],
+    ["annual_kwh", "doe_reference_name"],
+    ["doe_reference_name"]
+]
+```
+The `InputValidator` calls the `Model.clean()` method on all of the input models (after calling the `Model.clean_fields()` method).
+
+#### `InputValidator.cross_clean()`
+Finally, there are some cases for input validation that require comparing fields from two different Django `Models`. For example, the length of any time-series input value, such as `ElectricLoadInputs.loads_kw`, needs to align with the `Settings.time_steps_per_hour`. This type of cross-model validation is done after the `clean_fields` and `clean` methods, and is called `cross_clean`. 
+
+## Celery Tasks
+In v1 each optimization job consists of four celery tasks (`setup_scenario`, one optimal and one bau`run_jump_model`, and `process_results`).
+In v2 there is only one celery task per optimization job. This has been accomplished by running the BAU and optimal scenarios in parallel in the Julia code and combining the scenario set up and post process steps into a single celery task.
+
+## Julia code
+In v1 of the API the *julia_src/* directory includes the code to build and optimize the JuMP model. In v2 all of the Julia code is housed in a Julia Module that is publicly registered. This means that the JuMP model (and all of the supporting functions) are now in a separate repository and that the REopt model can be used in Julia with just a few lines of code. More to come on this...
