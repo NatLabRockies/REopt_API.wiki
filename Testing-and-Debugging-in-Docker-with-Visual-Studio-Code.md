@@ -16,16 +16,17 @@ Note, the repo code is “mounted” from your local machine to this container�
 
 Install the Python extension in your container.
 
-Add the Python 3.6.10 environment as your Python interpreter (from /usr/local/bin/python).
+#TODO add to troubleshooting section? Add the Python 3.6.10 environment as your Python interpreter (from /usr/local/bin/python). If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python should be an option 
 
-If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python should be an option 
+Go to the Python extension in your VSCode. The first time you do this it will ask you to make a launch.json file which you should do. 
 
-Set up launch.json file  
+#TODO Add to troubleshooting section: If it doesn’t already exist, create a launch.json... can try “Run>>Open Configurations...”, or “Run>>Add Configuration...”. Dylan said he may have done something like “Run and Debug Setup”. For me (Kathleen) none of those worked but I think I just hit “Run>>Start Debugging” and that seemed to create this? 
 
-If it doesn’t already exist, create a launch.json... can try “Run>>Open Configurations...”, or “Run>>Add Configuration...”. Dylan said he may have done something like “Run and Debug Setup”. For me (Kathleen) none of those worked but I think I just hit “Run>>Start Debugging” and that seemed to create this? 
-
-Add the text below to your launch.json, but replace the text in red with whatever test you want to run (also make the name whatever you want.) 
+Make your launch.json file look like this, but replace `test_your_file` with whatever test you want to run (also make the name whatever you want). 
 ```
+{
+    "version": "0.2.0",
+    "configurations": [
        { 
             "name": "Python: manage.py test", 
             "type": "python", 
@@ -34,9 +35,11 @@ Add the text below to your launch.json, but replace the text in red with whateve
             "console": "integratedTerminal", 
             "args": [ 
                 "test", 
-                "reo.tests.test_name", 
+                "reo.tests.test_your_file", 
             ] 
        }
+    ]
+}
 ```
 
 Now you can set breakpoints wherever in the code, and use the Python extension to “run” (which runs in debug mode and will stop at your breakpoints – see picture below). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension feature. 
