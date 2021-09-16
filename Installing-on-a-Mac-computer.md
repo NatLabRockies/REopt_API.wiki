@@ -133,4 +133,5 @@ You can also test your API directly with your own POST's. To do so you will need
 - `python manage.py runserver`
 - `redis-server`
 - `celery -A reopt_api worker --loglevel=info`
+- `julia --project=julia_src http.jl`
 For more on all of these pieces see [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API).
