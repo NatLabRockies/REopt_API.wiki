@@ -1,4 +1,4 @@
-Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. VSCode also has a nice Docker and Git extension to interface with both of those tools.
+Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. See [detailed documentation of Remote - Containers](https://code.visualstudio.com/docs/remote/containers) for setup instructions. VSCode also has a nice Docker and Git extension to interface with both of those tools, so it can really be a complete IDE for the REopt API development.
 
 ### Running tests inside of the "django" container for debugging in VSCode 
 
