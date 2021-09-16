@@ -1,5 +1,7 @@
 # Install instructions for Windows and Linux developers
-These are the recommended instructions for those developing the API on a Windows or Linux operating system. Windows users will have to start from a [VirtualBox](https://www.virtualbox.org/) and install [Ubuntu 18.04 as the operating system](https://linuxhint.com/install_ubuntu_18-04_virtualbox/). Note that the REopt API has been tested with Python 3.6 and may not work with other versions.
+These are the instructions for those developing the API on a Windows or Linux operating system. The steps are many and some are complex. Using the [Docker method](https://github.com/NREL/REopt_Lite_API/wiki/Installing-in-a-Docker-container) is recommended.
+
+Windows users will have to start from a [VirtualBox](https://www.virtualbox.org/) and install [Ubuntu 18.04 as the operating system](https://linuxhint.com/install_ubuntu_18-04_virtualbox/). Note that the REopt API has been tested with Python 3.6 and may not work with other versions.
 
 At high level the steps are:
 1. Install and configure Python 3.6 with shared libraries enabled (for compatibility with PyJulia)
@@ -53,10 +55,8 @@ python3.6 -m venv env
 source env/bin/activate
 pip3 install -r requirements.txt
 ```
-You can check which branch you are on with `git status`. It should be
-the develop branch.
-
 (Note that you can deactivate the virtual environment with the `deactivate` command - but don't do that now!)
+
 
 ## 3. Setting up user defined parameters
 
@@ -69,7 +69,7 @@ A template for a `.bash_profile` has been provided for users. The `.bash_profile
 ```
 cp path/to/MY-API-FOLDER/.bash_profile ~
 ```
-whic will copy the provided `.bash_profile` to your `$HOME` directory. **Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`**, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
+which will copy the provided `.bash_profile` to your `$HOME` directory. **Note that the bash terminal must be reloaded for the new environment variables to be sourced from the `~/.bash_profile`**, which can be done via `source ~/.bash_profile` within any session. Or, to have the `~/.bash_profile` sourced with every terminal start-up you can change your terminal preferences to "Run command as login shell".
 
 **You must change the `SRC_DIR` variable if you have not cloned the Git repository to `${HOME}/reopt_api/reo/src`**.
 
@@ -80,7 +80,6 @@ To use the WindToolKit API you must copy the provided configuration file to your
 ```
 cp .hscfg ~/.hscfg
 ```
-**TODO: is the API key in .hscfg okay to share with public?**
 
 ## 4. Solver dependencies
 The REopt API has a mixed-integer linear program (MILP) at its core, which relies on a MILP solver to determine the optimal solution to each scenario. Many REopt problems are very complex and therefore open-source solvers can take many hours to find solutions. The REopt API was developed using a commercial solver (FICO Xpress) but open-source solver options have been verified to work with the REopt API as well. Solver options include:
@@ -93,38 +92,25 @@ The REopt API has a mixed-integer linear program (MILP) at its core, which relie
 The important thing to note here is that the solver you choose also impacts the Julia package that you need to install: each solver has a corresponding Julia package. For example, the Xpress solver relies on [Xpress.jl](https://github.com/JuliaOpt/Xpress.jl) to act as an interface between Julia and Xpress.
 
 ## 5. Julia dependencies
-There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. Downloads are available [here](https://julialang.org/downloads/).
+There are many ways to install Julia. The REopt API has been tested with Julia 1.6. Downloads are available [here](https://julialang.org/downloads/).
 
 There are also many ways to add Julia to your system `$PATH`. One way is to add it in your `~/.bash_profile`, for example:
 ```
-PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
+PATH="/usr/lib/julia-1.6.2/bin:${PATH}"
 export PATH
 ```
-Once Julia is installed you will need to download the necessary packages. We currently support Cbc, SCIP and Xpress solvers, and each of them have their own julia environment. From MY-API-FOLDER with the _Python virtual environment activated_, run the following command to install all the packages to use the api with the Cbc solver:
+Once Julia is installed you will need to download the necessary packages. We currently support Cbc and Xpress solvers, and each of them have their own julia environment. From MY-API-FOLDER with the _Python virtual environment activated_, run the following command to install all the packages to use the api with the Cbc solver:
 ```
-julia --project="./julia_envs/Cbc"
+julia --project="./julia_srcs/cbc"
 > ]
 pkg> instantiate
 pkg> (backspace to exit pkg manager)
 > exit()
 ```
-If you would like to use SCIP or Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_envs/Xpress"`) and run the other commands in order. 
+If you would like to use Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_src"`) and run the other commands in order. 
 
-> If you are using a solver other than Cbc you will also need to change the `SOLVER` environment variable to `xpress` or `scip` using the following command
->```bash
->export SOLVER=xpress
->```
-> you will likely want to change the line `export SOLVER=Cbc` to the solver you intend to use in the .bash\_profile you are using.
+If would like use another unsupported solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the julia package for your solver. 
 
-> If would like use an unsupported solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the julia package for your solver. You can also open an issue and we can work with you to get your desired solver working.
-
-Now that Julia and PyCall are installed, we can connect the Python and Julia executables using the `julia` package in Python. This next step must be executed with your Python virtual environment activated so that the correct Python executable gets linked to julia:
-```
-python4
-> import julia
-> julia.install()
-> exit()
-```
 
 ## 6. Database dependencies
 With PostgreSQL installed in the prior steps, one can log into it and set up the REopt API database as follows:
@@ -155,4 +141,5 @@ You can also test your API directly with your own POST's. To do so you will need
 - `python manage.py runserver`
 - `redis-server`
 - `celery -A reopt_api worker --loglevel=info`
+- `julia --project=julia_src http.jl`
 For more on all of these pieces see [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API).
