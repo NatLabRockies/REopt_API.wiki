@@ -2,6 +2,17 @@ Welcome to the REopt Lite API Wiki!
 
 ![REopt Lite](images/REopt-Lite-Logo.PNG)
 
+This Wiki is actively being updated. A few items may be outdated so please bear with us!
+
+The information contained in this wiki is **relevant to API developers**. For those that wish to _use_ the REopt Lite API there is [user documentation](https://github.com/nrel/reopt-api-analysis/wiki).
+
+The code in this repository _is_ the REopt Lite API, served on developer.nrel.gov/api/reopt, which is available to the public and also acts as the back end to the [REopt Lite Web Tool](https://reopt.nrel.gov/tool). The instructions and other information in this wiki are useful for:
+- NREL REopt developers;
+- external contributors;
+- and those that wish to host the API in a local develop environment.
+
+For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production.
+
 1. [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API)
 2. [Installing the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API)
     - [Installing in a Docker container](https://github.com/NREL/reopt_api/wiki/Installing-in-a-Docker-container)
