@@ -18,5 +18,8 @@ The steps behind an optimization are:
 4. Two `reo/src/run_jump_model.py` tasks are run in parallel, one for the business-as-usual costs, and one for the minimum life cycle cost system
 5. `reo/process_results.py` processes the outputs from the two REopt tasks and saves them to database.
 
+## API Versioning
+Currently there is only one version, v1, of the API. However, v2 of the API is in progress and affects the overall structure of the API as described above. Simply put, for v2 all of the Julia code (except the internal Julia API) will be housed in a separate Julia package. This will allow one to develop and use REopt entirely in one language (and without all the API dependencies such as a back end database and task queue). Also, the number of celery tasks for each job goes from four in v1 to only one in v2. More to come on v2 soon!
+
 ## Other API endpoints
 Please see the documentation at [developer.nrel.gov](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/) for more on the API and how to use it.
