@@ -4,23 +4,23 @@ Visual Studio Code (VSCode) has some really nice integration features for Docker
 
 We are going to use VSCode’s “Remote – Containers” extension to open up VSCode from “within the container” and then run a test (`python manage.py test reo.tests.test_xyx`) using the Python extension to allow for nice debugging features like setting breakpoints dynamically during the test runtime, interfacing with local variables, and stepping through the code. 
 
-Navigate to the “Remote – Containers” extension, and click on the "attach to container" icon the first time you do this. folder icon to the right of the django container (`reopt_lite_api_django_1`) which opens up a VSCode window in “attach mode” (attaches to the container). 
+Navigate to the “Remote – Containers” extension, and you should see a list of running containers (see image below, but yours may not have a "Dev Container" folder yet). Click on the "attach to container" icon to the right of the django container (`reopt_lite_api_django_1`) which opens up a VSCode window in “attach mode” (attaches to the container).
 
 ![Figure 1 - Select the container to remote into in the Remote-Containers extension](images/Remote-Containers.PNG)
 
-The picture below shows what the VSCode window looks like when it opens within the container. The first time you open up the container, you’ll have to open up the folder within the linux-based container which contains the repository code (the whole repo was copied into the container file system); this is in the `/opt/reopt` directory. 
+The picture below shows what the VSCode window looks like when it opens within the container. The first time you open up the container, you’ll have to open up the folder within the linux-based container which contains the repository code (the whole repo was copied into the container file system); this is in the `/opt/reopt` directory.
 
-After you've opened the folder the first time, VSCode will store the location of this file in the .vscode/dev_container.json file so you won't have to navigate to that folder each time you open and close the remote connection to the container (even if you delete the container!).
+![Figure 2 - VSCode attached to django container](images/VSCode Attached to Django Container.PNG) 
+
+After you've opened the folder the first time, VSCode will store the location of this folder and it will install the same extensions as you do the first time so that it is "ready to go" for subsequent times you attach to the container.
 
 Note, the repo code is “mounted” from your local machine to this container’s folder, and any changes made here will also be made on your local machine.
 
 Install the Python extension in your container.
 
-#TODO add to troubleshooting section? Add the Python 3.6.10 environment as your Python interpreter (from /usr/local/bin/python). If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python should be an option 
+Add the container's local Python environment as your Python interpreter (from /usr/local/bin/python). If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python should be an option. 
 
-Go to the Python extension in your VSCode. The first time you do this it will ask you to make a launch.json file which you should do. 
-
-#TODO Add to troubleshooting section: If it doesn’t already exist, create a launch.json... can try “Run>>Open Configurations...”, or “Run>>Add Configuration...”. Dylan said he may have done something like “Run and Debug Setup”. For me (Kathleen) none of those worked but I think I just hit “Run>>Start Debugging” and that seemed to create this? 
+Go to the Python extension in your VSCode. The first time you do this it will ask you to make a launch.json file which you should do.
 
 Make your launch.json file look like this, but replace `test_your_file` with whatever test you want to run (also make the name whatever you want). 
 ```
