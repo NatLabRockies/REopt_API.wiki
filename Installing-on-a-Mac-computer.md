@@ -1,7 +1,7 @@
 These are the recommended instructions for those developing the API on a Macintosh computer.
 
 At high level the steps are:
-1. Install and configure Python 3.6 with shared libraries enabled (for compatibility with PyJulia)
+1. Install and configure Python 3.6 with shared libraries enabled
 2. Clone the REopt API repository and install Python packages within a virtual environment
 3. Set up user/environment specific variables
 4. Choose a solver/optimizer (and install it if you have not already)
@@ -35,7 +35,7 @@ the develop branch.
 (Note that you can deactivate the virtual environment with the `deactivate` command - but don't do that now!)
 
 ### Known issues
-There is a problem with `geopandas` on MacOS Big Sur, where you might see `OSError: Could not find lib c or load nay of its variants []`. One fix is:
+There is a problem with `geopandas` on MacOS Big Sur, where you might see `OSError: Could not find lib c or load any of its variants []`. One fix is:
 ```
 pip install --upgrade --force-reinstall shapely
 ```
@@ -76,38 +76,26 @@ The REopt API has a mixed-integer linear program (MILP) at its core, which relie
 The important thing to note here is that the solver you choose also impacts the Julia package that you need to install: each solver has a corresponding Julia package. For example, the Xpress solver relies on [Xpress.jl](https://github.com/JuliaOpt/Xpress.jl) to act as an interface between Julia and Xpress.
 
 ## 5. Julia dependencies
-There are many ways to install Julia. The REopt API has been tested with Julia 1.2 and 1.3. Downloads are available [here](https://julialang.org/downloads/).
+There are many ways to install Julia. The REopt API has been tested with Julia 1.6 Downloads are available [here](https://julialang.org/downloads/).
 
 There are also many ways to add Julia to your system `$PATH`. One way is to add it in your `~/.bash_profile`, for example:
 
-    PATH="/usr/lib/julia-1.2.0/bin:${PATH}"
+    PATH="/usr/lib/julia-1.6.2/bin:${PATH}"
     export PATH
 
-Once Julia is installed you will need to download the necessary packages. We currently support Cbc, SCIP and Xpress solvers, and each of them have their own julia environment. From MY-API-FOLDER with the *Python virtual environment activated*, run the following command to install all the packages to use the api with the Cbc solver:
-
-    julia --project="./julia_envs/Cbc"
+Once Julia is installed you will need to download the necessary packages. We currently support Cbc and Xpress solvers, and each of them have their own Julia environment. From MY-API-FOLDER run the following command to install all the packages to use the api with the Cbc solver:
+```julia
+    julia --project="./julia_src/cbc"
     > ]
     pkg> instantiate
     pkg> (backspace to exit pkg manager)
     > exit()
-
-If you would like to use SCIP or Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_envs/Xpress"`) and run the other commands in order.
-
-> If you are using a solver other than Cbc you will also need to change the `SOLVER` environment variable to `xpress` or `scip` using the following command
->```bash
->export SOLVER=xpress
->```
-> you will likely want to change the line `export SOLVER=Cbc` to the solver you intend to use in the .bash\_profile you are using.
-
-> If would like use an unsupported solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the julia package for your solver. You can also open an issue and we can work with you to get your desired solver working.
-
-Now that Julia and PyCall are installed, we can connect the Python and Julia executables using the `julia` package in Python. This next step must be executed with your Python virtual environment activated so that the correct Python executable gets linked to julia:
 ```
-python3
-> import julia
-> julia.install()
-> exit()
-```
+If you would like to use Xpress, just change the project path to the corresponding subdirectory (i.e. `julia --project="./julia_src"`) and run the other commands in the same order.
+
+
+If would like use another solver, you can create a new environment with the same packages in the `Project.toml` of the Cbc environment (excluding Cbc.jl) along with the Julia package for your solver. 
+
 
 ## 6. Database dependencies
 
