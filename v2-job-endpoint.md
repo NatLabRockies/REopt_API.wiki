@@ -40,7 +40,7 @@ timeout_seconds = models.IntegerField(
     help_text="The number of seconds allowed before the optimization times out."
 )
 ```
-After instantiating a Django model with a user's input values calling the `Model.clean_fields()` method will check data types, min/max values, choices, and set defaults. Calling the `Model.clean_fields` method is done in the new `InputValidator` (in _job/validators.py_) for every input model.
+After instantiating a Django model with a user's input values in v2 we call the `Model.clean_fields()` method on all of the input data models. The `Model.clean_fields()` method checks data types, min/max values, choices, and sets defaults. Calling the `Model.clean_fields` method is done in the new `InputValidator` (in _job/validators.py_) for every input model.
 
 ### `InputValidator.clean()`
 The Django `Model` also has a `clean` method that by default is empty. In v2 we "over-ride" this method to perform custom validation as needed. For example, the `ElecricLoadInputs` class has a `clean` method defined as follows:
@@ -69,11 +69,17 @@ possible_sets = [
 The `InputValidator` calls the `Model.clean()` method on all of the input models (after calling the `Model.clean_fields()` method).
 
 #### `InputValidator.cross_clean()`
-Finally, there are some cases for input validation that require comparing fields from two different Django `Models`. For example, the length of any time-series input value, such as `ElectricLoadInputs.loads_kw`, needs to align with the `Settings.time_steps_per_hour`. This type of cross-model validation is done after the `clean_fields` and `clean` methods, and is called `cross_clean`. 
+Finally, there are some cases for input validation that require comparing fields from two different Django `Models`. For example, the length of any time-series input value, such as `ElectricLoadInputs.loads_kw`, needs to align with the `Settings.time_steps_per_hour`. This type of cross-model validation is done after the `clean_fields` and `clean` methods, and is called `cross_clean`. The `cross_clean` method is part of the `InputValidator` and is called in _job/api.py_ as the final step for validating the job inputs.
 
 ## Celery Tasks
 In v1 each optimization job consists of four celery tasks (`setup_scenario`, one optimal and one bau`run_jump_model`, and `process_results`).
 In v2 there is only one celery task per optimization job. This has been accomplished by running the BAU and optimal scenarios in parallel in the Julia code and combining the scenario set up and post process steps into a single celery task.
 
 ## Julia code
-In v1 of the API the *julia_src/* directory includes the code to build and optimize the JuMP model. In v2 all of the Julia code is housed in a Julia Module that is publicly registered. This means that the JuMP model (and all of the supporting functions) are now in a separate repository and that the REopt model can be used in Julia with just a few lines of code. More to come on this...
+In v1 of the API the *julia_src/* directory includes the code to build and optimize the JuMP model. In v2 all of the Julia code is housed in a [Julia Module](https://github.com/nrel/reoptlite) that is publicly registered. This means that the JuMP model (and all of the supporting functions) are now in a separate repository and that the REopt model can be used in Julia with just a few lines of code. For example:
+```julia
+using REoptLite, Cbc, JuMP
+model = JuMP.Model(Cbc.Optimizer)
+results = REoptLite.run_reopt(m, "path/to/scenario.json")
+```
+In v2 of the API we use the Julia package for REoptLite in a similar fashion to the last example. (See _julia_src/http.jl_ for more details). Note that with the BAU and Optimal scenarios are run in parallel in Julia _if_ `Settings.run_bau = true`.
