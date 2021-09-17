@@ -6,6 +6,8 @@ For developers of the API there are more significant changes that will hopefully
 ## Django Models and Input Validation
 In v1 we stored all of the inputs and outputs for any high level model, such as the `ElectricTariff`, in one table (which translates to one Django `Model`). In v2 the inputs and outputs are split into two separate models, eg. `ElectricTariffInputs` and `ElectricTariffOutputs`. This division greatly simplifies creating the API response as well as saving and updating the data models.
 
+In v1 we filled in rows of every Django Model, for every possible input and output, for every job. In v2 only the tables for objects that are under consideration have rows inserted. For example, if a scenario is not modeling `Wind` then no `WindInputs` nor `WindOutputs` are instantiated. This also implies that the results endpoint does not return any information related to `Wind` in this example (whereas in v1 we return a "Wind" key with all defaults in the "inputs" and also a "Wind" key in the "outputs" with many null's).
+
 ### `InputValidator.clean_fields()`
 In v1 of the API the `nested_inputs_definitions` is used as a source of data types, limits, defaults, and descriptions, which is used in `ValidateNestedInput` to validate user's POSTs. In v2 we take advantage of Django's built-in data validation to accomplish most of what `ValidateNestedInput` does. Using Django's built in methods we can:
 1. validate field types
