@@ -84,4 +84,17 @@ using REoptLite, Cbc, JuMP
 model = JuMP.Model(Cbc.Optimizer)
 results = REoptLite.run_reopt(m, "path/to/scenario.json")
 ```
-In v2 of the API we use the Julia package for REoptLite in a similar fashion to the last example. (See _julia_src/http.jl_ for more details). Note that with the BAU and Optimal scenarios are run in parallel in Julia _if_ `Settings.run_bau = true`.
+In v2 of the API we use the Julia package for REoptLite in a similar fashion to the last example. (See _julia_src/http.jl_ for more details). Note that in v2 the BAU and Optimal scenarios are run in parallel in Julia, and running the BAU scenario is optional (via `Settings.run_bau`).
+
+### Migration of Python code to Julia
+
+### Modifications of mathematical model
+The primary change to the mathematical model in v2 is that all binary variables (and constraints) are added _conditionally_. For example, when modeling `PV`, `Wind`, and/or `Storage` without a tiered `ElectricTariff` no binary variables are necessary. However, adding a `Generator` or a tiered `ElectricTariff` does require binaries.
+
+Also related to binary variables, the approach to modeling the net metering vs. wholesale export decision has been simplified:
+
+In v1 the approach to the NEM/WHL binaries is as follows. First, `binNMIL` is used to choose between a combined tech capacity that is either above or below `net_metering_limit_kw`. There are two copies of each tech model made for both the above or below `net_metering_limit_kw`. If the combined tech capacity is below `net_metering_limit_kw` then the techs can export into the `NEM` bin (i.e. take advantage of net metering). If the combined tech capacity is greater than `net_metering_limit_kw` then the techs can export into the `WHL` bin. In either case the techs can export into the `EXC` bin. Second, this approach also requires a tech-to-techclass map and binaries for constraining one tech from each tech class - where the tech class contains the tech that can net meter and the one that can wholesale.
+
+In the new approach of v2 there there is no need for the tech-to-techclass map and associated binaries, as well as the duplicate tech models for above and below `net_metering_limit_kw`. Instead, indicator constraints are used (as needed) for `binNEM` and `binWHL` variables, whose sum is constrained to 1 (i.e. the model can choose only `NEM` or `WHL`, not both). `binNEM` is used in two pairs of indicator constraints: one for the `net_metering_limit_kw` vs. `interconnection_limit_kw` choice and another set for the `NEM` benefit vs. zero `NEM` benefit. The `binWHL` is also used in one set of indicator constraints for the `WHL` benefit vs. zero `WHL` benefit. The `EXC` bin is only available if `NEM` is chosen.
+
+See https://github.com/NREL/REoptLite/blob/d083354de1ff5d572a8165343bfea11054e556fc/src/constraints/electric_utility_constraints.jl for details.
