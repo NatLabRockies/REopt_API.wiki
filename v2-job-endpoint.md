@@ -87,6 +87,25 @@ results = REoptLite.run_reopt(m, "path/to/scenario.json")
 In v2 of the API we use the Julia package for REoptLite in a similar fashion to the last example. (See _julia_src/http.jl_ for more details). Note that in v2 the BAU and Optimal scenarios are run in parallel in Julia, and running the BAU scenario is optional (via `Settings.run_bau`).
 
 ### Migration of Python code to Julia
+In creating the Julia Module (or "package") for REoptLite much of the inputs set up code and post-processing has shifted from the API to the Julia package. By porting the setup and post-processing code to the Julia package anyone can now use REoptLite in Julia _alone_, which makes it much easier to add inputs/outputs, create new constraints, and in general modify REoptLite as one sees fit.
+
+For past and recent developers of the REopt Lite API, here is a pseudo-map of where some of API code responsibilities has been moved to in the Julia package:
+- _reo/src/techs.py_ -> broken out into individual files for each tech in the _src/core/_ directory, e.g. _pv.jl_, _wind.jl_, _generator.jl_
+- _reo/scenario.py_ -> _src/core/scenario.jl_
+- _reo/src/pvwatts.py_ + _wind_resource.py_ + _wind.py_ + _sscapi.py_ -> _src/core/prodfactor.jl_
+- _reo/src/data_manager.py_ -> _src/core/reopt_inputs.jl_
+- _reo/process_results.py_ -> _src/results/_ contains a main _results.jl_ as well as results generating functions for each data structure (e.g. _src/results/pv.jl_)
+- _julia_src/reopt_model.jl_ -> _src/core/reopt.jl_ + _src/constraints/*_
+
+Also, here is a pseudo-map of where some of the reo/ code is now handled in the job/ app:
+- _reo/nested_inputs.py_ + _nested_outputs.py_ + _models.py_ -> _job/models.py_
+- _reo/process_results.py_ -> _job/src/process_results.py_ (only saving results to database now since results are created in Julia)
+- _reo/api.py_ -> _job/api.py_
+- _reo/views.py_ -> _job/views.py_
+- reo/src/run_jump_model.py -> job/src/run_jump_model.py
+
+
+For more information on the Julia package please see the developer section in the [Julia package documentation](https://nrel.github.io/REoptLite/dev/).
 
 ### Modifications of mathematical model
 The primary change to the mathematical model in v2 is that all binary variables (and constraints) are added _conditionally_. For example, when modeling `PV`, `Wind`, and/or `Storage` without a tiered `ElectricTariff` no binary variables are necessary. However, adding a `Generator` or a tiered `ElectricTariff` does require binaries.
