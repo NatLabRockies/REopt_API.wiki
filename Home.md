@@ -15,7 +15,7 @@ For those that would like to host the API in a _production_ environment: you can
 
 1. [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API)
 2. [Running the API locally for development](https://github.com/NREL/reopt_api/wiki//Running-the-API-locally-for-development)
-    - [Installing in a Docker container](https://github.com/NREL/reopt_api/wiki/Installing-in-a-Docker-container)
+    - [Using Docker for local development](https://github.com/NREL/reopt_api/wiki/Using-docker-for-dev)
         - [External (non-NREL) Xpress setup for Docker container](https://github.com/NREL/REopt_Lite_API/wiki/External-(non-NREL)-Setup-for-Xpress-Solver-in-Docker)
         - [Troubleshooting Docker](https://github.com/NREL/REopt_Lite_API/wiki/Troubleshooting-Docker)
     - [Installing on a Mac computer](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Mac-computer)
