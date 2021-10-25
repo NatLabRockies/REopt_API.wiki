@@ -1,5 +1,3 @@
-# localhost URLs for calling locally-hosted API
-
 ## Unless you are trying to call the API from within a Docker container/environment:
 ### Mac users
 `api_url = "http://0.0.0.0:8000/v1"`
