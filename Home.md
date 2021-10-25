@@ -20,6 +20,7 @@ For those that would like to host the API in a _production_ environment: you can
         - [Troubleshooting Docker](https://github.com/NREL/REopt_Lite_API/wiki/Troubleshooting-Docker)
     - [Installing on a Mac computer](https://github.com/NREL/reopt_api/wiki/Installing-on-a-Mac-computer)
     - [Installing in Ubuntu 18.04 and Windows via Virtual Box](https://github.com/NREL/reopt_api/wiki/Installing-in-Ubuntu-18.04-(and-Windows-via-VirtualBox))
+    - [URLs for calling the API](https://github.com/NREL/REopt_Lite_API/wiki/localhost-URLs-for-calling-locally-hosted-API)
 3. [Developing the API](https://github.com/NREL/reopt_api/wiki/Developing-the-API)
    - [Testing and debugging in Docker with Visual Studio Code](https://github.com/NREL/REopt_Lite_API/wiki/Testing-and-Debugging-in-Docker-with-Visual-Studio-Code)
 4. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
