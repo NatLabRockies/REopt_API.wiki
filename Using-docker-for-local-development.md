@@ -56,7 +56,6 @@ docker compose -f docker-compose.cbc.yml down -v
 
 The next time you want to run the app, start at step 2 (`build`) if the images have changes or were removed or step 3 (`up`) if not.
 
-
 ### FAQ
 
 #### Out-of-memory issues
@@ -64,3 +63,25 @@ If you installed docker-compose via Docker Desktop the default memory limits for
 
 #### Address already in use
 If you are already running PostgreSQL or Redis when you start the docker containers then you may get a conflict with the ports that PostgreSQL and Redis use. To fix this you can either shut down your PostgreSQL and/or Redis servers or change the port numbers in the docker-compose.yml file. For more on ports see the [Docker documentation](https://docs.docker.com/).
+
+## Developing the REopt Julia package locally in concert with the API
+Instead of using the default `docker-compose.yml` file when developing the Julia package locally in concert with the API one must use the `docker-compose.nojul.yml` file for starting the the API components (Redis, Postgresql, Django, Celery, and a solver license server if you have one). As the name implies, the `docker-compose.nojul.yml` does not start a Julia service. Instead, to test the API with local changes to the Julia package one must start the Julia HTTP service locally in an environment that points towards your local copy of the Julia package.
+
+### Step-by-step process
+1. Make your changes to the Julia package and/or the API code as needed.
+2. `docker-compose -f docker-compose.nojul.yml up` (This step can really be run at any time, unless you are modifying Celery tasks such as `run_jump_model`, which requires restarting the Django and Celery services to pick up on changes.)
+3. Point the julia_src environment to your local copy of the Julia package by running the following **from the `julia_src` directory**:
+```
+julia --project=.
+using Pkg
+Pkg.develop("REoptLite")
+```
+4. Exit the Julia session from the previous step and run `julia --project=. http.jl`. This will start the Julia HTTP server that will provide the `reopt` endpoint, which will use your local copy of the REoptLite Julia package to `run_reopt`.
+
+NOTES:
+- Step 3 will modify the `julia_src/Manifest.toml` file for the REoptLite entry. DO NOT COMMIT THESE CHANGES. Once you are done testing your local changes to the Julia package, reset the `julia_src` environment with:
+```
+julia --project=julia_src
+using Pkg
+Pkg.free("REoptLite")
+```
