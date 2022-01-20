@@ -93,7 +93,7 @@ For past and recent developers of the REopt Lite API, here is a pseudo-map of wh
 - _reo/src/techs.py_ -> broken out into individual files for each tech in the _src/core/_ directory, e.g. _pv.jl_, _wind.jl_, _generator.jl_
 - _reo/scenario.py_ -> _src/core/scenario.jl_
 - _reo/src/pvwatts.py_ + _wind_resource.py_ + _wind.py_ + _sscapi.py_ -> _src/core/prodfactor.jl_
-- _reo/src/data_manager.py_ -> _src/core/reopt_inputs.jl_
+- _reo/src/data_manager.py_ + _julia_src/utils.jl_ -> _src/core/reopt_inputs.jl_
 - _reo/process_results.py_ -> _src/results/_ contains a main _results.jl_ as well as results generating functions for each data structure (e.g. _src/results/pv.jl_)
 - _julia_src/reopt_model.jl_ -> _src/core/reopt.jl_ + _src/constraints/*_
 
