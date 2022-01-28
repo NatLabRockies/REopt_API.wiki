@@ -2,8 +2,6 @@ Welcome to the REopt API Wiki!
 
 ![REopt Lite](images/reopt_250x100.jpg)
 
-This Wiki is actively being updated. A few items may be outdated so please bear with us!
-
 The information contained in this wiki is **relevant to API developers**. For those that wish to _use_ the REopt API there is [user documentation](https://github.com/nrel/reopt-api-analysis/wiki).
 
 The code in this repository _is_ the REopt API, served on developer.nrel.gov/api/reopt, which is available to the public and also acts as the back end to the [REopt Web Tool](https://reopt.nrel.gov/tool). The instructions and other information in this wiki are useful for:
