@@ -1,6 +1,6 @@
 Welcome to the REopt API Wiki!
 
-![REopt Lite](images/REopt-Lite-Logo.PNG)
+![REopt Lite](images/reopt_250x100.jpg)
 
 This Wiki is actively being updated. A few items may be outdated so please bear with us!
 
