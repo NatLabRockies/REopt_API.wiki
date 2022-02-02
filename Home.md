@@ -17,6 +17,7 @@ For those that would like to host the API in a _production_ environment: you can
         - [External (non-NREL) Xpress setup for Docker container](https://github.com/NREL/REopt_API/wiki/External-(non-NREL)-Setup-for-Xpress-Solver-in-Docker)
         - [Troubleshooting Docker](https://github.com/NREL/REopt_API/wiki/Troubleshooting-Docker)
     - [URLs for calling the API](https://github.com/NREL/REopt_API/wiki/localhost-URLs-for-calling-locally-hosted-API)
+    - [Setup to evaluate GHP locally](https://github.com/NREL/REopt_API/wiki/Setup-to-evaluate-GHP-locally)
 3. [Developing the API](https://github.com/NREL/reopt_api/wiki/Developing-the-API)
    - [Testing and debugging in Docker with Visual Studio Code](https://github.com/NREL/REopt_API/wiki/Testing-and-Debugging-in-Docker-with-Visual-Studio-Code)
 4. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
