@@ -1,4 +1,4 @@
-The REopt Lite API is built primarily in [Python 3.6](https://docs.python.org/3.6/), with the exception of the optimization kernel, which is written in Julia's [JuMP](http://www.juliaopt.org/JuMP.jl/v0.19.0/) modeling language. The API is served using the [Django 2.2 framework](https://docs.djangoproject.com/en/2.2/), with a [PostgreSQL database backend](https://www.postgresql.org/docs/9.6/index.html). Task management is achieved with [Celery 4.3](https://docs.celeryproject.org/en/v4.3.0/), which uses [Redis](https://redis.io/) as a message broker. The figure below shows a how each of these pieces interact.
+The REopt® API is built primarily in [Python 3.6](https://docs.python.org/3.6/), with the exception of the optimization kernel, which is written in Julia's [JuMP](http://www.juliaopt.org/JuMP.jl/v0.19.0/) modeling language. The API is served using the [Django 2.2 framework](https://docs.djangoproject.com/en/2.2/), with a [PostgreSQL database backend](https://www.postgresql.org/docs/9.6/index.html). Task management is achieved with [Celery 4.3](https://docs.celeryproject.org/en/v4.3.0/), which uses [Redis](https://redis.io/) as a message broker. The figure below shows a how each of these pieces interact.
 
 [[images/reopt_api_structure.png]]
 
@@ -8,8 +8,8 @@ In brief,
 - the Redis server is a database for storing and retrieving Celery tasks (aka a message broker),
 - and the PostgreSQL server is a database for all of the data models in the API (stores inputs, outputs, and errors).
 
-## Workflow for REopt Lite jobs
-The REopt Lite API has many endpoints. The endpoint for optimizing an energy system is described here. 
+## Workflow for REopt jobs
+The REopt API has many endpoints. The endpoint for optimizing an energy system is described here. 
 
 The steps behind an optimization are:
 1. A POST is made at `<host-url>/v1/job` (for a description of all input parameters GET `<host-url>/v1/help`)
