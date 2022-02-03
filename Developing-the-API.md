@@ -1,8 +1,8 @@
-If you just want to use the REopt Lite API (and not modify the code or host the API on your own server) then you can access our production version of the API via the [NREL Developer Network](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/).
+If you just want to use the REopt API (and not modify the code or host the API on your own server) then you can access our production version of the API via the [NREL Developer Network](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/).
 
 This guide for modifying the code to build additional functionalities you desire. Please take a look at the [The structure of the API](https://github.com/NREL/reopt_api/wiki) to get an overview of the full software stack before getting started with code-modifications. Also, you will need to have the code downloaded and development environment set-up on your machine to be able to make modifications. For installation instructions refer to [Installing the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API) guide. 
 
-At last, if you would like your modifications (bug-fixes or new features) to be included in the tool, please refer to the [Contributing to REopt Lite](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md) document.
+At last, if you would like your modifications (bug-fixes or new features) to be included in the tool, please refer to the [Contributing to REopt](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md) document.
 
 In this guide, a feature development process is described. Firstly, in a succinct [step-by-step](#step-by-step-process-for-new-feature-development) format and then a [detailed process](#example-driven-process-explanation) is presented with an example model where the following questions are answered:
 
@@ -26,7 +26,7 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 ## Step-by-step process for new feature development
 
-> **NOTE**: always remember to activate the virtual environment before working on the REopt Lite code! See [Installing the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API) document for the process of activating the virtual environment.
+> **NOTE**: always remember to activate the virtual environment before working on the REopt code! See [Installing the API](https://github.com/NREL/reopt_api/wiki/Installing-the-API) document for the process of activating the virtual environment.
 
 1. Develop the model on paper and gather the following information:
 
@@ -38,7 +38,7 @@ In this guide, a feature development process is described. Firstly, in a succinc
    1. Does it fit within an existing application (i.e. *reo*, *resilience_stats*, *proforma*, etc.)?
    2. Or do you need to create a new applications/end-point for it? 
 
-3. Create a new branch off of the *develop* branch (*develop* is either of your local *clone* or *fork* - depending on whether you plan to contribute back to REopt Lite).
+3. Create a new branch off of the *develop* branch (*develop* is either of your local *clone* or *fork* - depending on whether you plan to contribute back to the REopt API).
 
 4. Create a new **unit test** within the application folder where the code will reside. 
 
@@ -52,7 +52,7 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 6. Are there inputs/outputs that need to be saved in the database?  Add them to [models](https://github.com/nrel/reopt_api/blob/develop/reo/models.py), and then **migrate the database**. 
 
-   > NOTE: whenever a new input or output is added to REopt Lite, it is necessary to add it to the database using the following two commands:
+   > NOTE: whenever a new input or output is added to REopt, it is necessary to add it to the database using the following two commands:
    >
    > Assuming your terminal is open in the MY-API-FOLDER (the folder is described [here](https://github.com/NREL/reopt_api/wiki/Installing-the-API)):
    >
@@ -72,15 +72,15 @@ In this guide, a feature development process is described. Firstly, in a succinc
 
 11. Test that the full information flow works within your test case (using the same unit test that was created in Step 4)
 
-12. Run the full test-suite of REopt Lite API using `python manage.py test` to make sure that the newly created feature has not impacted the existing functionalities of the tool
+12. Run the full test-suite of REopt API using `python manage.py test` to make sure that the newly created feature has not impacted the existing functionalities of the tool
 
-    > NOTE: If you are planning to contribute back to REopt Lite repository, running the full test-suite to show that your enhancement doesn't break existing features is necessary. Even if you don't plan to send a Pull Request, running the full test-suite after completing the feature is a great idea for sanity checking the new feature.
+    > NOTE: If you are planning to contribute back to the REopt repository, running the full test-suite to show that your enhancement doesn't break existing features is necessary. Even if you don't plan to send a Pull Request, running the full test-suite after completing the feature is a great idea for sanity checking the new feature.
 
 
 
 ## Example-driven Process Explanation
 
-To answer the questions posed in the beginning of this guide in the context of the steps defined above, consider a case study where the objective is to add *thermal load* into the REopt Lite API. In this situation, the problem definition (for modifying the code to add new feature) can be laid out as follows.
+To answer the questions posed in the beginning of this guide in the context of the steps defined above, consider a case study where the objective is to add *thermal load* into the REopt API. In this situation, the problem definition (for modifying the code to add new feature) can be laid out as follows.
 
 ### Problem definition
 
@@ -94,14 +94,14 @@ To answer the questions posed in the beginning of this guide in the context of t
 
 
 
-> **NOTE**: this guides assumes that at this point you have the *mathematical model* for the feature under development pinned down. The process described here is for coding the model in this software stack. For getting familiar with REopt Lite's Mixed-Integer-Linear-Programming formulation, refer to the [Mathematical formulation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation) document.  
+> **NOTE**: this guides assumes that at this point you have the *mathematical model* for the feature under development pinned down. The process described here is for coding the model in this software stack. For getting familiar with REopt's Mixed-Integer-Linear-Programming formulation, refer to the [Mathematical formulation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation) document.  
 
 
 
 
 ## Defining the Model
 
-In this step, determine the information required to be fed into the model. We are defining *LoadProfileThermal* as the new feature. It is intended to add thermal load to REopt Lite (the current version only models electric loads). Figure 1 shows an example sketch for determining the input variable options and names. It is important to define the exact set of new inputs and their interactions (notice the use of *OR* in the second block of Figure 1 to understand the interactions). 
+In this step, determine the information required to be fed into the model. We are defining *LoadProfileThermal* as the new feature. It is intended to add thermal load to REopt (the current version only models electric loads). Figure 1 shows an example sketch for determining the input variable options and names. It is important to define the exact set of new inputs and their interactions (notice the use of *OR* in the second block of Figure 1 to understand the interactions). 
 
 Also, note that the good variable names for the REopt code would be descriptive, with units at the end. API inputs follow the **_snake-case_** convention (lower case words separated by underscores).
 
@@ -208,7 +208,7 @@ Run the following two commands:
 
 4. Update technology and/or load representation
 
-The technology models in REopt Lite are constructed in [**techs.py**](https://github.com/NREL/reopt_api/blob/develop/reo/src/techs.py) and if any technology is added in the feature (for the example being discussed here, there is no new generation technology, it is only a new type of load being added). 
+The technology models in REopt are constructed in [**techs.py**](https://github.com/NREL/reopt_api/blob/develop/reo/src/techs.py) and if any technology is added in the feature (for the example being discussed here, there is no new generation technology, it is only a new type of load being added). 
 
 For the case when a new technology is added, you may need to code custom steps, such as construction of a production factor list (called prod_factor)from a resource data api, or create time-series load data from profiles or annual inputs. To add such functions, new .py files of these technology models can be added to `My-API-FOLDER/reo/src` folder. 
 
