@@ -22,3 +22,6 @@ For those that would like to host the API in a _production_ environment: you can
    - [Testing and debugging in Docker with Visual Studio Code](https://github.com/NREL/REopt_API/wiki/Testing-and-Debugging-in-Docker-with-Visual-Studio-Code)
 4. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
 5. [REopt mathematical model documentation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation)
+
+
+NOTE: The REopt® web tool is dropping the “Lite” from its name to better reflect its status as a comprehensive techno-economic optimization tool that now evaluates the economics of distributed solar, wind, battery storage, combined heat and power, geothermal heat pumps, modeled greenhouse gas reductions, and more. Read about [REopt's evolution](https://www.nrel.gov/news/program/2022/reopt-is-not-lite-anymore.html).
