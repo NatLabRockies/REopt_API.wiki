@@ -2,6 +2,7 @@ After cloning the API, you must set up your keys.py. **Please pull the latest co
 Within the directory that you cloned the REopt API is a file called `keys.py.template`. First, make a copy of the `keys.py.template` file and rename it `keys.py` (in the same directory).
 Then, [get a NREL Developer API key](https://developer.nrel.gov/signup/) and replace the `DEMO-KEY` value within `keys.py` with your API key.
 
+If you intend to run `GHP` in your REopt evaluations, refer to [these GHP setup steps using git submodule](https://github.com/NREL/REopt_API/wiki/Setup-to-evaluate-GHP-locally).
 
 Once you have your keys.py set up:
 1. Install docker (https://www.docker.com/get-started) and create an account so that you are able to pull images from docker hub.
