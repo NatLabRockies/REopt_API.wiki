@@ -35,4 +35,9 @@ You should see zeros across the board (unless you only removed selected images).
 docker volume prune
 ```
 
+### Windows docker image build issue
+Specifically for Windows operating machines, if you encounter an error which includes “bash^M”, run the following line of code in git bash terminal inside of your repository directory. You may need to repeat for each branch you work on... 
+```
+sed -i -e 's/\r$//' bin/wait-for-it.bash 
+```
 ### Start the build process from [Docker setup](https://github.com/NREL/REopt_Lite_API/wiki/Installing-in-a-Docker-container)
