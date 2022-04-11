@@ -19,7 +19,7 @@ The steps behind an optimization are:
 5. `reo/process_results.py` processes the outputs from the two REopt tasks and saves them to database.
 
 ## API Versioning
-Currently there is only one version, v1, of the API. However, v2 of the API is in progress and affects the overall structure of the API as described above. Simply put, for v2 all of the Julia code (except the internal Julia API) will be housed in a separate Julia package. This will allow one to develop and use REopt entirely in one language (and without all the API dependencies such as a back end database and task queue). Also, the number of celery tasks for each job goes from four in v1 to only one in v2. More to come on v2 soon!
+Currently there is only one version, v1, of the API, which also the stable version. We expect to release v2 in April of 2022, which will come primarily with updated default cost assumptions. The new cost defaults will result in different results for the same inputs in some cases, but the format of the POSTs and responses of the API will not change.
 
 ## Other API endpoints
 Please see the documentation at [developer.nrel.gov](https://developer.nrel.gov/docs/energy-optimization/reopt-v1/) for more on the API and how to use it.
