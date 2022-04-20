@@ -75,14 +75,14 @@ Instead of using the default `docker-compose.yml` file when developing the Julia
 ```
 julia --project=.
 using Pkg
-Pkg.develop("REoptLite")
+Pkg.develop("REopt")
 ```
-4. Exit the Julia session from the previous step and run `julia --project=. http.jl`. This will start the Julia HTTP server that will provide the `reopt` endpoint, which will use your local copy of the REoptLite Julia package to `run_reopt`.
+4. Exit the Julia session from the previous step and run `julia --project=. http.jl`. This will start the Julia HTTP server that will provide the `reopt` endpoint, which will use your local copy of the REopt Julia package to `run_reopt`.
 
 NOTES:
 - Step 3 will modify the `julia_src/Manifest.toml` file for the REoptLite entry. DO NOT COMMIT THESE CHANGES. Once you are done testing your local changes to the Julia package, reset the `julia_src` environment with:
 ```
 julia --project=julia_src
 using Pkg
-Pkg.free("REoptLite")
+Pkg.free("REopt")
 ```
