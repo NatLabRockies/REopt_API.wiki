@@ -1,5 +1,10 @@
 The following steps need to be taken if there is new functionality that has been added to REopt.jl package or existing functionality needs to be transferred from REopt API REO -> REopt API JOB endpoint.
 
+1. First we create a baseline test case directly with DEV'ed Julia to understand the inputs and outputs
+2. Then we update files under Job endpoint to account for new input / output fields
+3. Run migrations and restart docker/django
+4. Use Postman to run the same test as 1. but through your local API. If everything is right, results from 1 and 4 should be the same!
+
 ## Starting development
 1. Make sure REopt API code and REopt.jl code are in the correct branches
 2. Run the docker-compose command to launch docker containers
@@ -44,8 +49,10 @@ C. Using the structure of keys in inputs and outputs from A. and information abo
     - Update process_results() with your output keys.
 3. Validators.py
     - update the imports and list of input classes to include new input class
+    - Add new input classes to InputValidator class -> objects
 4. Views.py
-    - update imports to include inputs and outputs classes of new model, make downstream updates in the file as well
+    - update imports to include inputs and outputs classes of new model
+    - Update help, results, and output functions with your new input/output keys
 5. If everything is saved, the djano terminal should have picked up on changes to the data model. Open the Django CLI from Docker containers and run following to migrate:
     - Python manage.py makemigrations
     - Python manage.py migrate
@@ -54,11 +61,15 @@ C. Using the structure of keys in inputs and outputs from A. and information abo
 D. TEST the API: open postman and send the input json file saved from A.4 to your local job endpoint with updated code [use Postman?].
 1. Closely monitor the docker and julia terminal windows for status updates and errors
 2. If the input ran error free in A, then any errors can only come from API updates
-3. If a field is erroring out, its probably because its input type is incorrect. For example the user can provide fuel_cost_per_mmbtu as a scalar, but the API expects a vector as input. This mismatch can be accounted for under clean function of a class as follows:
+3. If a field is erroring out, its probably because its input type is incorrect. For example the user can provide fuel_cost_per_mmbtu as a scalar, but the API expects a vector as input. This mismatch can be accounted for under clean function of a class as follows:<br>
 ![image](https://user-images.githubusercontent.com/83797218/170487537-93b350b7-7882-4ae2-b77d-d3602fc8c301.png)
 4. If REopt successfully solves, get the response through Postman and compare the output fields with Julia output from A.
 
 E. Validations
+1. clean_fields - django's inbuilt capability which validates input fields
+2. clean - custom validation within an input / output class
+3. cross_clean - validation across input classes (see cross_clean() under validators.py. Example: make sure all values are upsampled or downsampled per Settings.time_steps_per_hour.
+4. Refer to REO->Validators.py for any existing validations that need to be transferred over. 
 
 
 
