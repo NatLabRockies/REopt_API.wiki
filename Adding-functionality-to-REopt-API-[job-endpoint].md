@@ -1,0 +1,65 @@
+The following steps need to be taken if there is new functionality that has been added to REopt.jl package or existing functionality needs to be transferred from REopt API REO -> REopt API JOB endpoint.
+
+## Starting development
+1. Make sure REopt API code and REopt.jl code are in the correct branches
+2. Run the docker-compose command to launch docker containers
+    1. Make sure to launch docker software prior to this to prevent docker from erroring out.
+    2. DEV reopt, switch to the right branch, then make sure you run the .nojul version of docker-compose up command
+        1. Open a new terminal window and go to julia_src folder in REopt_API folder. Type: julia --project=. http.jl to launch the Julia server
+3. Pause here and ensure that the docker terminal and julia terminal have no errors listed
+    1. If there is a missing data migration you will see the following in docker output:
+        1. Open command line for docker container and run the following commands. You should see an OK response if commands are successful<br>
+             *python manage.py makemigrations*<br>
+             *python manage.py migrate*<br>
+![migrations](https://user-images.githubusercontent.com/83797218/170482340-f234204d-d53f-4530-8b2f-d510726a41ba.jpg)
+    2. If there are no migrations pending, you should see the following text in docker startup outputs:
+![no_migrations](https://user-images.githubusercontent.com/83797218/170482358-ac2028fd-eabb-4cad-bce9-5b2b43750241.jpg)
+    3. You can also come across corrupt migration files which are not in sync with the code. For example the data type of a field might have changed and gotten migrated again. In this case, isolate and delete the most recent data migration file(s) where the type mismatch might have been introduced.
+
+## Transferring functionality from REO to JOB
+
+We are primarily concerned with the data points which can be accepted as inputs and sent as outputs via the REopt API. Therefore, the transfer process entails switching files between REO and JOB endpoints
+
+### Determine the set of fields that need to be transferred
+
+A. Run the functionality directly with Julia
+Since the inputs to julia package can be different from inputs to REO, it is best practice to run the functionality directly in Julia to see the inputs and outputs. This can be done by:
+1. Switch to the branch of your choice in REopt.jl
+2. Create a new julia project folder and new project environment, and in it create a simple test case (or import the test case from REopt.jl if it exists)
+3. Run the test case of interest against the right julia branch
+4. Save the input as json.
+
+B. Under REO folder, we are interested in the following files
+1. Nested_inputs.py and nested_outputs.py
+2. Models.py: this file along with the files from 1 inform us on which fields can be accepted by REO endpoint for a given input key along with default values, value types, replacement sets, and if a field can be null or blank.
+3. Validators.py: this file contains any data validation performed on input data
+
+C. Using the structure of keys in inputs and outputs from A. and information about fields from B. open the following files from JOB folder:
+1. Models.py (i.e. data model)
+    - Create input and output classes for new input and output keys
+    - Make sure to add a clean function at the end of the class even if it simply does 'pass'
+    - Update get_input_dict_from_run_uuid function with your changes
+2. Process_results.py
+    - Update imports to include output classes created in prior step.
+    - Update process_results() with your output keys.
+3. Validators.py
+    - update the imports and list of input classes to include new input class
+4. Views.py
+    - update imports to include inputs and outputs classes of new model, make downstream updates in the file as well
+5. If everything is saved, the djano terminal should have picked up on changes to the data model. Open the Django CLI from Docker containers and run following to migrate:
+    - Python manage.py makemigrations
+    - Python manage.py migrate
+6. Restart docker to ensure that new data migration files have been implemented and there are no inconsistencies between data model and what the database expects.
+
+D. TEST the API: open postman and send the input json file saved from A.4 to your local job endpoint with updated code [use Postman?].
+1. Closely monitor the docker and julia terminal windows for status updates and errors
+2. If the input ran error free in A, then any errors can only come from API updates
+3. If a field is erroring out, its probably because its input type is incorrect. For example the user can provide fuel_cost_per_mmbtu as a scalar, but the API expects a vector as input. This mismatch can be accounted for under clean function of a class as follows:
+![image](https://user-images.githubusercontent.com/83797218/170487537-93b350b7-7882-4ae2-b77d-d3602fc8c301.png)
+4. If REopt successfully solves, get the response through Postman and compare the output fields with Julia output from A.
+
+E. Validations
+
+
+
+
