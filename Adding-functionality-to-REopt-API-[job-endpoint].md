@@ -11,6 +11,11 @@ The following steps need to be taken if there is new functionality that has been
 
 3. Get cracking: launch docker containers in nojul configuration, launch julia http server, and open JOBS-> Models.py file
 - Create an outline for the class that will be added as following:
+
+
+
+
+https://github.com/NREL/REopt_API/tree/master/job/migrations migration files need to build off of JOB->Migrations folder content.
 ... work in progress... 
 
 - Add the fields that need to be transferred, ***ideally one-at-a-time*** to avoid issues.
