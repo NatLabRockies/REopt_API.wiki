@@ -8,11 +8,12 @@
 | Boiler | emissions_factor_lb_NOx_per_mmbtu |  |  |
 | Boiler | emissions_factor_lb_SO2_per_mmbtu |  |  |
 | Boiler | emissions_factor_lb_PM25_per_mmbtu |  |  |
-| LoadProfileBoilerFuel | doe_reference_name |  |  |
-| LoadProfileBoilerFuel | annual_mmbtu |  |  |
-| LoadProfileBoilerFuel | monthly_mmbtu |  |  |
-| LoadProfileBoilerFuel | loads_mmbtu_per_hour |  |  |
-| LoadProfileBoilerFuel | percent_share |  |  |
+| LoadProfileBoilerFuel | doe_reference_name | SpaceHeatingLoad | doe_reference_name |
+| LoadProfileBoilerFuel | doe_reference_name | SpaceHeatingLoad | blended_doe_reference_names |
+| LoadProfileBoilerFuel | annual_mmbtu | SpaceHeatingLoad | annual_mmbtu |
+| LoadProfileBoilerFuel | monthly_mmbtu | SpaceHeatingLoad | monthly_mmbtu |
+| LoadProfileBoilerFuel | loads_mmbtu_per_hour | SpaceHeatingLoad | fuel_loads_mmbtu_per_hour |
+| LoadProfileBoilerFuel | percent_share | SpaceHeatingLoad | blended_doe_reference_percents |
 | LoadProfileBoilerFuel | addressable_load_fraction |  |  |
 | LoadProfileBoilerFuel | space_heating_fraction_of_heating_load |  |  |
 | FuelTariff | existing_boiler_fuel_type | ExistingBoiler | fuel_type |
