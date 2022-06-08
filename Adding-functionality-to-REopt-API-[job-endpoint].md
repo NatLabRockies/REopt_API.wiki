@@ -1,5 +1,21 @@
 The following steps need to be taken if there is new functionality that has been added to REopt.jl package or existing functionality needs to be transferred from REopt API REO -> REopt API JOB endpoint.
 
+1. What model are you trying to bring into JOB?
+- Open REO -> nested_inputs and REO -> nested_outputs files along with REO -> Validators.py and collect information on this functionality.
+- Find a test case: check the REopt.jl branch which you will be developing / testing against for a test case json file.
+
+2. Establish a baseline for results validation
+- Move into the correct branch in your local dev'ed REopt and REopt_API. Ideally, create a new Julia project which points to the dev'ed Julia package where you can run the test case.
+- Look at the input/output structs in Julia code / results from above test for a list of fields that needs to be included in the model.
+- Start Postman and use the JSON from above test as your POST.
+
+3. Get cracking: launch docker containers in nojul configuration, launch julia http server, and open JOBS-> Models.py file
+- Create an outline for the class that will be added as following:
+... work in progress... 
+
+- Add the fields that need to be transferred, ***ideally one-at-a-time*** to avoid issues.
+- After each ad
+
 1. First we create a baseline test case directly with DEV'ed Julia to understand the inputs and outputs
 2. Then we update files under Job endpoint to account for new input / output fields
 3. Run migrations and restart docker/django
