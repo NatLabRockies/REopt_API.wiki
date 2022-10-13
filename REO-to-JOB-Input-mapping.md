@@ -1,1 +1,1 @@
-Please see https://github.com/NREL/REopt-API-Analysis/wiki/v2-job-inputs-mapping for details on how REO inputs need to be transformed when using the JOB app.
+Please see https://github.com/NREL/REopt-API-Analysis/wiki/Legacy-REO-to-v3-REopt-API-inputs-mapping for details on how REO inputs need to be transformed when using the JOB app.
