@@ -20,8 +20,10 @@ For those that would like to host the API in a _production_ environment: you can
     - [Setup to evaluate GHP locally](https://github.com/NREL/REopt_API/wiki/Setup-to-evaluate-GHP-locally)
 3. [Developing the API](https://github.com/NREL/reopt_api/wiki/Developing-the-API)
    - [Testing and debugging in Docker with Visual Studio Code](https://github.com/NREL/REopt_API/wiki/Testing-and-Debugging-in-Docker-with-Visual-Studio-Code)
-4. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
-5. [REopt mathematical model documentation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation)
+4. [Transition to /v3 using REopt.jl](https://github.com/NREL/REopt_API/wiki/Using-docker-to-transition-from-REO-to-JOB-API-endpoints)
+   - [v3 development troubleshooting](https://github.com/NREL/REopt_API/wiki/-v3-(REopt.jl-integration)-troubleshooting)
+5. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
+6. [REopt mathematical model documentation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation)
 
 
 NOTE: The REopt® web tool has dropped “Lite” from its name to better reflect its status as a comprehensive techno-economic optimization tool that evaluates the economics of distributed solar, wind, battery storage, combined heat and power, geothermal heat pumps, modeled greenhouse gas reductions, and more. Read about [REopt's evolution](https://www.nrel.gov/news/program/2022/reopt-is-not-lite-anymore.html).
