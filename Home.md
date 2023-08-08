@@ -2,19 +2,14 @@ Welcome to the REopt API Wiki!
 
 ![REopt Lite](images/reopt_250x100.jpg)
 
-The information contained in this wiki is **relevant to API developers**. There are several additional REopt guides and resources for different REopt users:
-- **REopt_API Analysis** (for using, but not developing, the REopt API): https://github.com/NREL/REopt-API-Analysis/wiki
-- **REopt.jl Documentation** (for using or developing the Julia Package): https://nrel.github.io/REopt.jl/dev/
-- **REopt Discussion Forum** (for user questions and updates from the REopt team): https://github.com/NREL/REopt-API-Analysis/discussions
-- **REopt User Manual** (for detailed description of the model): https://reopt.nrel.gov/tool/reopt-user-manual.pdf
-
 The code in this repository _is_ the REopt API, served on developer.nrel.gov/api/reopt, which is available to the public and also acts as the back end to the [REopt Web Tool](https://reopt.nrel.gov/tool). The instructions and other information in this wiki are useful for:
 - NREL REopt developers;
 - external contributors;
 - and those that wish to host the API in a local develop environment.
 
-For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production.
+_Note: For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production._
 
+This REopt_API wiki is structured as follows: 
 1. [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API)
 2. Running the API locally for development
     - [Using Docker for local development](https://github.com/NREL/reopt_api/wiki/Using-docker-for-local-development)
@@ -29,5 +24,10 @@ For those that would like to host the API in a _production_ environment: you can
 5. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
 6. [REopt mathematical model documentation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation)
 
+There are several additional REopt guides and resources for different REopt users:
+- **REopt_API Analysis** (for using, but not developing, the REopt API): https://github.com/NREL/REopt-API-Analysis/wiki
+- **REopt.jl Documentation** (for using or developing the Julia Package): https://nrel.github.io/REopt.jl/dev/
+- **REopt Discussion Forum** (for user questions and updates from the REopt team): https://github.com/NREL/REopt-API-Analysis/discussions
+- **REopt User Manual** (for detailed description of the model): https://reopt.nrel.gov/tool/reopt-user-manual.pdf
 
 NOTE: The REopt® web tool has dropped “Lite” from its name to better reflect its status as a comprehensive techno-economic optimization tool that evaluates the economics of distributed solar, wind, battery storage, combined heat and power, geothermal heat pumps, modeled greenhouse gas reductions, and more. Read about [REopt's evolution](https://www.nrel.gov/news/program/2022/reopt-is-not-lite-anymore.html).
