@@ -7,7 +7,7 @@ Welcome to the REopt API Wiki! The code in this repository _is_ the REopt API, s
 - external contributors;
 - and those that wish to host the API in a local develop environment.
 
-_Note: For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production._
+>  **NOTE**: For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production.
 
 This REopt_API wiki is structured as follows: 
 1. [Structure of the API](https://github.com/NREL/REopt_API/wiki/1.-Structure-of-the-API)
