@@ -1,7 +1,7 @@
 ## **This wiki is currently under construction as we transition the REopt API from v2 to v3** 
 
 ![REopt Lite](images/reopt_250x100.jpg)
-## Welcome to the REopt API Wiki! 
+**Welcome to the REopt API Wiki! **
 The code in this repository _is_ the REopt API, served on developer.nrel.gov/api/reopt, which is available to the public and also acts as the back end to the [REopt Web Tool](https://reopt.nrel.gov/tool). The instructions and information in this wiki are useful for:
 - NREL REopt developers;
 - external contributors;
@@ -9,14 +9,15 @@ The code in this repository _is_ the REopt API, served on developer.nrel.gov/api
 
 >  **NOTE**: For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production.
 
-**This REopt API Wiki is structured as follows:**
+## This REopt API Wiki is structured as follows:
 1. [Structure of the REopt API](https://github.com/NREL/REopt_API/wiki/1.-Structure-of-the-REopt-API)
 2. [Setup Docker for Local API Development](https://github.com/NREL/REopt_API/wiki/2.-Setup-Docker-for-Local-API-Development)
 3. [URLs to Call Locally-Hosted API](https://github.com/NREL/REopt_API/wiki/3.-URLs-to-Call-Locally-Hosted-API)
 4. [Develop and Test the API (v3+)](https://github.com/NREL/REopt_API/wiki/4.-Develop-and-Test-the-API-(v3))
 5. [Deprecated: Develop and Test the API (v1-v2)](https://github.com/NREL/REopt_API/wiki/5.-Deprecated:-Develop-and-Test-the-API-(v1%E2%80%90v2))
 
-**There are several additional REopt guides and resources for different REopt user types:**
+## Additional Resources
+There are several additional REopt guides and resources for different REopt user types:
 - **REopt_API Analysis** (for using, but not developing, the REopt API): https://github.com/NREL/REopt-API-Analysis/wiki
 - **REopt.jl Documentation** (for using or developing the Julia Package): https://nrel.github.io/REopt.jl/dev/
 - **REopt Discussion Forum** (for user questions and updates from the REopt team): https://github.com/NREL/REopt-API-Analysis/discussions
