@@ -3,7 +3,7 @@ Welcome to the REopt API Wiki!
 ![REopt Lite](images/reopt_250x100.jpg)
 
 The information contained in this wiki is **relevant to API developers**. There are several additional REopt guides and resources for different REopt users:
-- **REopt_API Analysis (for using, but not developing, the REopt API)**: https://github.com/NREL/REopt-API-Analysis/wiki
+- **REopt_API Analysis** (for using, but not developing, the REopt API): https://github.com/NREL/REopt-API-Analysis/wiki
 - **REopt.jl Documentation** (for using or developing the Julia Package): https://nrel.github.io/REopt.jl/dev/
 - **REopt Discussion Forum** (for user questions and updates from the REopt team): https://github.com/NREL/REopt-API-Analysis/discussions
 - **REopt User Manual** (for detailed description of the model): https://reopt.nrel.gov/tool/reopt-user-manual.pdf#page=5
