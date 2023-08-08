@@ -31,7 +31,7 @@ This REopt_API wiki is structured as follows:
 4. [Develop and Test the API (v3+)](https://github.com/NREL/REopt_API/wiki/4.-Develop-and-Test-the-API-(v3))
 5. [Deprecated: Develop and Test the API (v1-v2)](https://github.com/NREL/REopt_API/wiki/5.-Deprecated:-Develop-and-Test-the-API-(v1%E2%80%90v2))
 
-There are several additional REopt guides and resources for different REopt users:
+**There are several additional REopt guides and resources for different REopt users:**
 - **REopt_API Analysis** (for using, but not developing, the REopt API): https://github.com/NREL/REopt-API-Analysis/wiki
 - **REopt.jl Documentation** (for using or developing the Julia Package): https://nrel.github.io/REopt.jl/dev/
 - **REopt Discussion Forum** (for user questions and updates from the REopt team): https://github.com/NREL/REopt-API-Analysis/discussions
