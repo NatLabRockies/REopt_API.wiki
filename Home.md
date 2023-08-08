@@ -24,7 +24,7 @@ This REopt_API wiki is structured as follows:
 5. [Contribution guidelines](https://github.com/NREL/reopt_api/blob/develop/CONTRIBUTING.md)
 6. [REopt mathematical model documentation](https://github.com/NREL/reopt_api/wiki/REopt-Mathematical-Model-Documentation)
 
-This REopt_API wiki is structured as follows: 
+**This REopt_API Wiki is structured as follows: **
 1. [Structure of the API](https://github.com/NREL/REopt_API/wiki/1.-Structure-of-the-API)
 2. [Setup Docker for Local API Development]
 3. [URLs to Call Locally-Hosted API]
