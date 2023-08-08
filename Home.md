@@ -10,7 +10,7 @@ The code in this repository _is_ the REopt API, served on developer.nrel.gov/api
 _Note: For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production._
 
 This REopt_API wiki is structured as follows: 
-1. [Structure of the API](https://github.com/NREL/reopt_api/wiki/Structure-of-the-API)
+1. [Structure of the API](https://github.com/NREL/REopt_API/wiki/1.-Structure-of-the-API)
 2. Running the API locally for development
     - [Using Docker for local development](https://github.com/NREL/reopt_api/wiki/Using-docker-for-local-development)
         - [External (non-NREL) Xpress setup for Docker container](https://github.com/NREL/REopt_API/wiki/External-(non-NREL)-Setup-for-Xpress-Solver-in-Docker)
