@@ -9,7 +9,7 @@ The code in this repository _is_ the REopt API, served on developer.nrel.gov/api
 
 >  **NOTE**: For those that would like to host the API in a _production_ environment: you can learn about how the API is structured and run in a develop environment here, but given that hosting the API in production can be done many ways and comes with cybersecurity concerns (if you expect to use any private data for example) - this documentation does not address hosting the API in production.
 
-## This REopt API Wiki is structured as follows:
+## Outline of this REopt API Wiki:
 1. [Structure of the REopt API](https://github.com/NREL/REopt_API/wiki/1.-Structure-of-the-REopt-API)
 2. [Setup Docker for Local API Development](https://github.com/NREL/REopt_API/wiki/2.-Setup-Docker-for-Local-API-Development)
 3. [URLs to Call Locally-Hosted API](https://github.com/NREL/REopt_API/wiki/3.-URLs-to-Call-Locally-Hosted-API)
