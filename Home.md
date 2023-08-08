@@ -6,7 +6,7 @@ The information contained in this wiki is **relevant to API developers**. There 
 - **REopt_API Analysis** (for using, but not developing, the REopt API): https://github.com/NREL/REopt-API-Analysis/wiki
 - **REopt.jl Documentation** (for using or developing the Julia Package): https://nrel.github.io/REopt.jl/dev/
 - **REopt Discussion Forum** (for user questions and updates from the REopt team): https://github.com/NREL/REopt-API-Analysis/discussions
-- **REopt User Manual** (for detailed description of the model): https://reopt.nrel.gov/tool/reopt-user-manual.pdf#page=5
+- **REopt User Manual** (for detailed description of the model): https://reopt.nrel.gov/tool/reopt-user-manual.pdf
 
 The code in this repository _is_ the REopt API, served on developer.nrel.gov/api/reopt, which is available to the public and also acts as the back end to the [REopt Web Tool](https://reopt.nrel.gov/tool). The instructions and other information in this wiki are useful for:
 - NREL REopt developers;
