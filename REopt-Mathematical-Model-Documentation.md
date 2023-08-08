@@ -1,1 +1,0 @@
-The REopt Mathematical Formulation is available here: [View](https://docs.google.com/viewer?url=https://github.com/NREL/REopt_Lite_API/releases/download/v1.0.0/REopt-Lite-Math-Model.pdf) | [Download](https://github.com/NREL/REopt_Lite_API/releases/download/v1.0.0/REopt-Lite-Math-Model.pdf)
