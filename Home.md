@@ -25,7 +25,7 @@ There are several additional REopt guides and resources for different REopt user
 
 NOTE: The REopt® web tool has dropped “Lite” from its name to better reflect its status as a comprehensive techno-economic optimization tool that evaluates the economics of distributed solar, wind, battery storage, combined heat and power, geothermal heat pumps, modeled greenhouse gas reductions, and more. Read about [REopt's evolution](https://www.nrel.gov/news/program/2022/reopt-is-not-lite-anymore.html).
 
-This REopt_API wiki is structured as follows: 
+**OLD: TO BE DELETED**: This REopt_API wiki is structured as follows: 
 1. [Structure of the API](https://github.com/NREL/REopt_API/wiki/1.-Structure-of-the-API)
 2. Running the API locally for development
     - [Using Docker for local development](https://github.com/NREL/reopt_api/wiki/Using-docker-for-local-development)
