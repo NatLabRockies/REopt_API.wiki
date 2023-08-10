@@ -4,10 +4,9 @@ Note that the test framework does not rely on the Celery nor Redis servers. Task
 
 Some tests intentionally raise exceptions in order to test the API's ability to gracefully handle problems. In these cases you will see an error message in the terminal - but you should also see an `OK` or a dot after the test when it passes, depending on your verbosity settings.
 
-# Testing and Debugging in Docker with Visual Studio Code 
-Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. See [detailed documentation of Remote - Containers](https://code.visualstudio.com/docs/remote/containers) for setup instructions. Spin up Docker containers as described in [Setup for Local API Development](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development). VSCode also has a nice Docker and Git extension to interface with both of those tools, so it can really be a complete IDE for API development.
-
 ### Running tests inside of the "django" container for debugging in VSCode 
+
+Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. See [detailed documentation of Remote - Containers](https://code.visualstudio.com/docs/remote/containers) for setup instructions. Spin up Docker containers as described in [Setup for Local API Development](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development). VSCode also has a nice Docker and Git extension to interface with both of those tools, so it can really be a complete IDE for API development.
 
 We are going to use VSCode’s “Remote – Containers” extension to open up VSCode from “within the container” and then run a test (`python manage.py test reo.tests.test_xyx`) using the Python extension to allow for nice debugging features like setting breakpoints dynamically during the test runtime, interfacing with local variables, and stepping through the code. 
 
