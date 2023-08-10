@@ -30,7 +30,7 @@ Go to the Python extension in your VSCode. The first time you do this it will as
 
 Make your launch.json file look like this, but replace `test_your_file` with whatever test you want to run (also make the name whatever you want). 
 
-**For REopt API v1-v2 (which is within the "reo" app): **
+**For REopt API v1-v2 (which is within the "reo" app):**
 Replace "test_your_file" with any test folder under `reo/tests` (e.g. `test_third_party`) or create your own test file and point the `args` to that file. You can even specify down to specific tests, e.g., `"reo.tests.test_curtailment.WindTests.test_curtailment"` 
 ```
 {
