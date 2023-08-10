@@ -1,3 +1,10 @@
+The REopt API has a built-in testing framework, where each Django app has a `test` directory that is run automatically via the Django manage.py function.
+
+Note that the test framework does not rely on the Celery nor Redis servers. Tasks are run in "eager" mode when testing and are not managed. Also, tests do not affect your "reopt" Postgres database - the test framework creates a test database for the tests and then deletes the test database after the tests complete.
+
+Some tests intentionally raise exceptions in order to test the API's ability to gracefully handle problems. In these cases you will see an error message in the terminal - but you should also see an `OK` or a dot after the test when it passes, depending on your verbosity settings.
+
+# Testing and Debugging in Docker with Visual Studio Code 
 Visual Studio Code (VSCode) has some really nice integration features for Docker. Install the "Remote – Containers" extension for VSCode. See [detailed documentation of Remote - Containers](https://code.visualstudio.com/docs/remote/containers) for setup instructions. Spin up Docker containers as described in [Setup for Local API Development](https://github.com/NREL/REopt_API/wiki/2.-Setup-for-Local-API-Development). VSCode also has a nice Docker and Git extension to interface with both of those tools, so it can really be a complete IDE for API development.
 
 ### Running tests inside of the "django" container for debugging in VSCode 
@@ -16,13 +23,16 @@ After you've opened the folder the first time, VSCode will store the location of
 
 Note, the repo code is “mounted” from your local machine to this container’s folder, and any changes made here will also be made on your local machine.
 
-Install the Python extension in your container.
+Install the Python extension in your container. You can find this by searching for "Python" in the Extensions Marketplace.
 
-Add the container's local Python environment as your Python interpreter (from /usr/local/bin/python). If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python should be an option. 
+Important: Add the container's local Python environment as your Python interpreter (from /usr/local/bin/python). If Python is not showing up as a debug option, move on to the next step “Set up launch.json file”) and then come back to this and hopefully Python should be an option. 
 
-Go to the Python extension in your VSCode. The first time you do this it will ask you to make a launch.json file which you should do.
+Go to the Python extension in your VSCode. The first time you do this it will ask you to make a launch.json file which you should do. You can also create a launch.json file by clicking the "Run and Debug" icon, then clicking the gear (should say "Open "launch.json"" when you hover.)
 
 Make your launch.json file look like this, but replace `test_your_file` with whatever test you want to run (also make the name whatever you want). 
+
+**For REopt API v1-v2 (which is within the "reo" app): **
+Replace "test_your_file" with any test folder under `reo/tests` (e.g. `test_third_party`) or create your own test file and point the `args` to that file. 
 ```
 {
     "version": "0.2.0",
@@ -41,7 +51,45 @@ Make your launch.json file look like this, but replace `test_your_file` with wha
     ]
 }
 ```
+**For REopt API v3+ (which is within the "reoptjl" app): **
+Change the "args" to the following, where "test_your_file" is an existing test file (e.g., "test_job_endpoint") or your own file: 
+```
+"args": [
+                "test",
+                "reoptjl.test.test_your_file", 
+            ]
+```
 
-Now you can set breakpoints wherever in the code, and use the Python extension to “run and debug” (which runs in debug mode and will stop at your breakpoints). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension tool bar. 
+Now you can set breakpoints wherever in the code, and use the Python extension to “run and debug” (which runs in debug mode and will stop at your breakpoints). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension tool bar.
+
+
+You can also run these tests without using the launch.json (if you do not wish to use the "run and debug" functionality) by typing in a terminal (at the top level of the "REopt_API" directory): 
+To run the full test suite:
+```
+python manage.py test
+```
+To see more output from the test suite (eg. which test is currently running:
+```
+python manage.py test -v 2
+```
+A good option to know is `--failfast`, as in:
+```
+python manage.py test --failfast
+```
+which will stop the test suite as soon as one test fails or errors.
+
+You can also test individual apps:
+```
+python manage.py test reo.tests
+```
+Or an individual test function:
+```
+python manage.py test reo.tests.test_wind
+```
+All they way down to a single test within an app's test suite:
+```
+python manage.py test reo.tests.test_reopt_url.EntryResourceTest.test_complex_incentive
+``` 
+
 
  
