@@ -16,6 +16,7 @@ The code in this repository _is_ the REopt API, served on developer.nrel.gov/api
 3. [URLs to Call Locally-Hosted API](https://github.com/NREL/REopt_API/wiki/3.-URLs-to-Call-Locally-Hosted-API)
 4. [Develop and Test the API (v3+)](https://github.com/NREL/REopt_API/wiki/4.-Develop-and-Test-the-API-(v3))
 5. [Deprecated: Develop and Test the API (v1-v2)](https://github.com/NREL/REopt_API/wiki/5.-Deprecated:-Develop-and-Test-the-API-(v1%E2%80%90v2))
+6. [Testing and Debugging in Docker with Visual Studio Code](https://github.com/NREL/REopt_API/wiki/6.-Testing-and-Debugging-in-Docker-with-Visual-Studio-Code)
 
 ## Additional Resources
 There are several additional REopt guides and resources for different REopt user types:
