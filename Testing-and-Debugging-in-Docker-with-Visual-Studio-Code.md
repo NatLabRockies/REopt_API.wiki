@@ -61,6 +61,8 @@ Change the "args" to the following, where "test_your_file" is an existing test f
 
 Now you can set breakpoints wherever in the code, and use the Python extension to “run and debug” (which runs in debug mode and will stop at your breakpoints). You will get a nice “locals” and “globals” window to see the status of all the objects at the state of the breakpoint. You can drop more breakpoints in as needed, and step through the code using the Python extension tool bar.
 
+You can check the console output of the tests in the "REopt_API" VSCode window (not the container).
+
 
 You can also run these tests without using the launch.json (if you do not wish to use the "run and debug" functionality) by typing in a terminal (at the top level of the "REopt_API" directory): 
 To run the full test suite:
