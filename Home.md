@@ -1,4 +1,4 @@
-## **This wiki is currently under construction as we transition the REopt® API from v2 to v3. See [memo of upcoming V3 release as the stable version](https://github.com/NREL/REopt-Analysis-Scripts/discussions/109) in the REopt user forum for more details** 
+## **The REopt API has recently transitioned to V3! See [memo of the V3 release as the stable version](https://github.com/NREL/REopt-Analysis-Scripts/discussions/109) in the REopt user forum for more details** 
 
 ![REopt](images/reopt_250x100.jpg)
 
