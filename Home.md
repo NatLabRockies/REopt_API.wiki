@@ -1,4 +1,4 @@
-## **The REopt API has recently transitioned to V3! See [memo of the V3 release as the stable version](https://github.com/NREL/REopt-Analysis-Scripts/discussions/109) in the REopt user forum for more details** 
+﻿## **The REopt API has recently transitioned to V3! See [memo of the V3 release as the stable version](https://github.com/NREL/REopt-Analysis-Scripts/discussions/109) in the REopt user forum for more details** 
 
 ![REopt](images/reopt_250x100.jpg)
 
@@ -17,6 +17,7 @@ The code in this repository _is_ the REopt API, served on developer.nrel.gov/api
 4. [Developing the API (v3+)](https://github.com/NREL/REopt_API/wiki/4.-Developing-the-API-(v3))
 5. [Testing and Debugging in Docker with Visual Studio Code](https://github.com/NREL/REopt_API/wiki/5.-Testing-and-Debugging-in-Docker-with-Visual-Studio-Code)
 6. [Deprecated: Developing the API (v1-v2)](https://github.com/NREL/REopt_API/wiki/6.-Deprecated:-Developing-the-API-(v1%E2%80%90v2))
+7. [Pull Request, Staging, and Production Deployment Process](https://github.com/NatLabRockies/REopt_API/wiki/Pull-Request,-Staging,-and-Production-Deployment-Process)
 
 ## Additional Resources
 There are several additional REopt guides and resources for different REopt user types:
