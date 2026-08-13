@@ -61,7 +61,3 @@ Merge the GitHub.com feature PR directly into `master` only after the latest che
 The mirrored push to `master` automatically starts **Deploy**. Deployment metadata selects the primary staging and production environments for `master`; **Deploy Production** runs only after **Deploy Staging** succeeds. No separate production promotion or manual workflow dispatch is required.
 
 In the internal mirror, open **Actions** -> **Deploy**, select the `master` run created by the merge, and confirm **Deploy Metadata**, **Deploy Staging**, and **Deploy Production** succeed.
-
-## Cleanup
-
-Close the internal deployment PR after the release is complete. Its close event requests removal of the branch-specific staging deployment and database. The **Undeploy Closed PRs** workflow also cleans closed-PR staging resources daily at 16:23 UTC (9:23 AM MST / 10:23 AM MDT) and can be run manually if cleanup must be retried. Delete the feature branch after its staging resources are no longer needed.
