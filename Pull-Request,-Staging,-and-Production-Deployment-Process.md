@@ -1,6 +1,6 @@
 # Pull Request, Staging, and Production Deployment Process
 
-Use this process for a feature branch that will be tested in an isolated staging environment and released to production.
+Use this process for a feature branch that will be tested in an isolated staging environment first and eventually released to production.
 
 > **Prerequisites**
 >
@@ -11,21 +11,20 @@ Use this process for a feature branch that will be tested in an isolated staging
 ## 1. Prepare the feature branch
 
 1. Create the feature branch from current `master`.
-2. Make and test the change locally.
-3. Push the feature branch to GitHub.com and allow the internal mirror to synchronize it.
-4. Keep the branch rebased or merged with current `master` as needed, then repeat local tests after resolving conflicts.
+2. Make and test the changes locally.
+3. Push the feature branch to GitHub.com (the internal mirror will synchronize with it).
+4. Keep the branch rebased or merged with current `master` as needed, resolving any conflicts and/or merging database migrations if necessary.
 
 ## 2. Open the PR directly into `master`
 
-1. On GitHub.com, open a pull request with the feature branch as the **compare** branch and `master` as the **base** branch.
-2. **Do not open an intermediate PR into `develop`.** The release path is feature branch -> `master`.
-3. Add a clear test plan and request review.
+1. On GitHub.com, open a pull request with the feature branch as the **compare** branch and `master` as the **base** branch. The release path is feature branch -> `master`.
+3. Request a review from a collaborator with merge-access.
 
 ## 3. Deploy the feature branch to branch-specific staging
 
-1. In the internal NLR GitHub Enterprise mirror, open the matching deployment PR from the feature branch into `master`.
-2. Apply the `deploy` label to that internal PR.
-3. Open the **Actions** tab, select the **Deploy** workflow, and follow the run for the feature branch.
+1. In the internal NLR GitHub Enterprise mirror repository, open the matching PR from the feature branch into `master`.
+2. Apply the `deploy` label to that internal PR. Optionally, also add the `deploy-db-restore` label to add a snapshot of the production database to the staging deployment of the feature branch, to test database migration compatibility. See section 4 for more details, but it is convenient to do this right away so that testing runs that happen before this is done are preserved. The `deploy-db-restore` wipes out previously-run evaluations and replaces it, but runs done after the `deploy-db-restore` are preserved as long is it's not done again.
+3. Open the **Actions** tab and view the PR deploy workflow.
 4. Wait for **Deploy Metadata** and **Deploy Staging** to succeed.
 
 A push to any branch triggers the workflow, but deployment metadata gates the actual staging deployment. A new feature branch is not opted into staging by a push alone: it needs the open internal deployment PR with the `deploy` label. After that opt-in, normal pushes to the branch automatically redeploy its branch-specific staging application and database. If another push supersedes a running deploy, concurrency cancels the older run; validate the newest run only.
