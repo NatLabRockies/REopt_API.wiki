@@ -1,4 +1,4 @@
-﻿## **The REopt API has recently transitioned to V3! See [memo of the V3 release as the stable version](https://github.com/NREL/REopt-Analysis-Scripts/discussions/109) in the REopt user forum for more details** 
+﻿## **The REopt API stable version is V3. See [memo of the V3 release as the stable version](https://github.com/NREL/REopt-Analysis-Scripts/discussions/109) in the REopt user forum for more details** The V1 and V2 versions are no longer available.
 
 ![REopt](images/reopt_250x100.jpg)
 
